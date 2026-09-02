@@ -1,0 +1,315 @@
+{
+  "Baner": {
+    "name": "Baner",
+    "overall_score": 90.3,
+    "lat": 18.559,
+    "lng": 73.7868,
+    "base_sqft_price": 8200,
+    "sqft_std": 600,
+    "rental_yield_base": 3.9,
+    "scores": {
+      "education": 90,
+      "healthcare": 88,
+      "transport": 84,
+      "employment": 94,
+      "retail": 91,
+      "safety": 92,
+      "investment_potential": 93
+    },
+    "description": "Prime residential corridor in West Pune adjacent to Mumbai-Pune Expressway and Hinjewadi IT Park. Known for high-street cafes, luxury high-rises, and superior infrastructure.",
+    "upcoming_infra": [
+      "Pune Metro Line 3 Extension",
+      "High Street Commercial Corridor Phase 2",
+      "Balewadi High Street Flyover"
+    ],
+    "avg_price_per_sqft": 8450,
+    "historical_cagr_5yr": 8.8,
+    "rental_demand_index": 92
+  },
+  "Wakad": {
+    "name": "Wakad",
+    "overall_score": 87.4,
+    "lat": 18.5987,
+    "lng": 73.7628,
+    "base_sqft_price": 7100,
+    "sqft_std": 500,
+    "rental_yield_base": 4.3,
+    "scores": {
+      "education": 86,
+      "healthcare": 84,
+      "transport": 86,
+      "employment": 92,
+      "retail": 87,
+      "safety": 88,
+      "investment_potential": 89
+    },
+    "description": "High-demand tech worker hub in PCMC with rapid capital appreciation, seamless highway connectivity, and vibrant shopping destinations like Phoenix Mall of the Millennium.",
+    "upcoming_infra": [
+      "Hinjewadi-Shivajinagar Metro Line",
+      "Wakad-Hinjewadi Link Bridge Widening"
+    ],
+    "avg_price_per_sqft": 7300,
+    "historical_cagr_5yr": 8.2,
+    "rental_demand_index": 95
+  },
+  "Hinjewadi": {
+    "name": "Hinjewadi",
+    "overall_score": 85.1,
+    "lat": 18.5913,
+    "lng": 73.7389,
+    "base_sqft_price": 6400,
+    "sqft_std": 450,
+    "rental_yield_base": 4.6,
+    "scores": {
+      "education": 80,
+      "healthcare": 78,
+      "transport": 82,
+      "employment": 98,
+      "retail": 82,
+      "safety": 85,
+      "investment_potential": 91
+    },
+    "description": "The Silicon Valley of Pune, home to Rajiv Gandhi Infotech Park with 400+ tech giants. Massive tenant rental pool offering the city's highest rental yields.",
+    "upcoming_infra": [
+      "Pune Metro Line 3 Hinjewadi-Civil Court Corridor",
+      "Ring Road Phase 1"
+    ],
+    "avg_price_per_sqft": 6550,
+    "historical_cagr_5yr": 7.9,
+    "rental_demand_index": 98
+  },
+  "Kharadi": {
+    "name": "Kharadi",
+    "overall_score": 90.3,
+    "lat": 18.5514,
+    "lng": 73.9348,
+    "base_sqft_price": 8600,
+    "sqft_std": 700,
+    "rental_yield_base": 4.2,
+    "scores": {
+      "education": 88,
+      "healthcare": 89,
+      "transport": 85,
+      "employment": 96,
+      "retail": 90,
+      "safety": 90,
+      "investment_potential": 94
+    },
+    "description": "East Pune's powerhouse IT corridor featuring EON Free Zone and World Trade Center. Premium township developments, international schools, and close proximity to airport.",
+    "upcoming_infra": [
+      "Ramwadi-Kharadi Metro Extension",
+      "Riverside Road connecting Kharadi to Bund Garden"
+    ],
+    "avg_price_per_sqft": 8850,
+    "historical_cagr_5yr": 9.4,
+    "rental_demand_index": 94
+  },
+  "Kothrud": {
+    "name": "Kothrud",
+    "overall_score": 91.7,
+    "lat": 18.5074,
+    "lng": 73.8077,
+    "base_sqft_price": 11500,
+    "sqft_std": 900,
+    "rental_yield_base": 3.2,
+    "scores": {
+      "education": 96,
+      "healthcare": 94,
+      "transport": 92,
+      "employment": 85,
+      "retail": 93,
+      "safety": 96,
+      "investment_potential": 86
+    },
+    "description": "Heritage cultural center of Pune with high land values, prestigious schools (MIT, Cummins), abundant green cover, and operational Vanaz Metro connectivity.",
+    "upcoming_infra": [
+      "Chandani Chowk Multilevel Flyover completion",
+      "Paud Road Commercial Revamp"
+    ],
+    "avg_price_per_sqft": 11800,
+    "historical_cagr_5yr": 7.1,
+    "rental_demand_index": 82
+  },
+  "Viman Nagar": {
+    "name": "Viman Nagar",
+    "overall_score": 92.0,
+    "lat": 18.5679,
+    "lng": 73.9143,
+    "base_sqft_price": 10200,
+    "sqft_std": 800,
+    "rental_yield_base": 3.8,
+    "scores": {
+      "education": 92,
+      "healthcare": 91,
+      "transport": 94,
+      "employment": 90,
+      "retail": 96,
+      "safety": 93,
+      "investment_potential": 88
+    },
+    "description": "Ultra-vibrant cosmopolitan enclave adjacent to Pune International Airport, Phoenix Marketcity, and Symbiosis Campus. Highly preferred by expats and senior executives.",
+    "upcoming_infra": [
+      "Airport Metro Feeder Line",
+      "Ahmednagar Road Underpass"
+    ],
+    "avg_price_per_sqft": 10500,
+    "historical_cagr_5yr": 8.0,
+    "rental_demand_index": 89
+  },
+  "Koregaon Park": {
+    "name": "Koregaon Park",
+    "overall_score": 92.4,
+    "lat": 18.5362,
+    "lng": 73.894,
+    "base_sqft_price": 14500,
+    "sqft_std": 1200,
+    "rental_yield_base": 3.1,
+    "scores": {
+      "education": 94,
+      "healthcare": 95,
+      "transport": 90,
+      "employment": 88,
+      "retail": 98,
+      "safety": 95,
+      "investment_potential": 87
+    },
+    "description": "Pune's most elite address characterized by tree-lined avenues, luxury bungalows, fine dining, Osho Ashram, and ultra-luxury high-rises.",
+    "upcoming_infra": [
+      "Bund Garden Riverfront Development",
+      "Koregaon Park-Yerwada Bridge Upgrade"
+    ],
+    "avg_price_per_sqft": 14900,
+    "historical_cagr_5yr": 6.8,
+    "rental_demand_index": 85
+  },
+  "Hadapsar": {
+    "name": "Hadapsar",
+    "overall_score": 87.7,
+    "lat": 18.5089,
+    "lng": 73.9259,
+    "base_sqft_price": 7200,
+    "sqft_std": 550,
+    "rental_yield_base": 4.1,
+    "scores": {
+      "education": 87,
+      "healthcare": 86,
+      "transport": 84,
+      "employment": 93,
+      "retail": 89,
+      "safety": 87,
+      "investment_potential": 88
+    },
+    "description": "Major commercial & residential hub hosting Magarpatta City and SP Infocity. Self-sustained ecosystem with integrated cybercities, schools, and shopping plazas.",
+    "upcoming_infra": [
+      "Hadapsar-Loni Kalbhor Metro Extension",
+      "Solapur Highway Elevated Corridor"
+    ],
+    "avg_price_per_sqft": 7400,
+    "historical_cagr_5yr": 8.1,
+    "rental_demand_index": 91
+  },
+  "Bavdhan": {
+    "name": "Bavdhan",
+    "overall_score": 86.7,
+    "lat": 18.5158,
+    "lng": 73.7707,
+    "base_sqft_price": 7600,
+    "sqft_std": 550,
+    "rental_yield_base": 3.7,
+    "scores": {
+      "education": 89,
+      "healthcare": 85,
+      "transport": 83,
+      "employment": 86,
+      "retail": 84,
+      "safety": 91,
+      "investment_potential": 89
+    },
+    "description": "Scenic hill-adjacent locality bridging Kothrud and Baner/Hinjewadi. Peaceful residential haven with excellent air quality and direct access to Mumbai-Bangalore Highway.",
+    "upcoming_infra": [
+      "Bavdhan-Kothrud Tunnel Project",
+      "Pashan-NDA Road Beautification"
+    ],
+    "avg_price_per_sqft": 7800,
+    "historical_cagr_5yr": 8.5,
+    "rental_demand_index": 84
+  },
+  "Aundh": {
+    "name": "Aundh",
+    "overall_score": 91.6,
+    "lat": 18.5626,
+    "lng": 73.8087,
+    "base_sqft_price": 10800,
+    "sqft_std": 800,
+    "rental_yield_base": 3.4,
+    "scores": {
+      "education": 95,
+      "healthcare": 93,
+      "transport": 91,
+      "employment": 89,
+      "retail": 94,
+      "safety": 94,
+      "investment_potential": 85
+    },
+    "description": "Established upscale suburb with top-tier social infrastructure, close proximity to Pune University, and seamless connectivity to Central Pune and West IT parks.",
+    "upcoming_infra": [
+      "Pune University Multilevel Grade Separator",
+      "Aundh Smart City Corridor"
+    ],
+    "avg_price_per_sqft": 11100,
+    "historical_cagr_5yr": 7.3,
+    "rental_demand_index": 86
+  },
+  "Balewadi": {
+    "name": "Balewadi",
+    "overall_score": 90.6,
+    "lat": 18.5756,
+    "lng": 73.7712,
+    "base_sqft_price": 8700,
+    "sqft_std": 650,
+    "rental_yield_base": 4.0,
+    "scores": {
+      "education": 91,
+      "healthcare": 87,
+      "transport": 88,
+      "employment": 91,
+      "retail": 93,
+      "safety": 91,
+      "investment_potential": 93
+    },
+    "description": "Famous for the Balewadi High Street entertainment district and Shiv Chhatrapati Sports Complex. Rapidly emerging as the preferred premium address for young tech entrepreneurs.",
+    "upcoming_infra": [
+      "Metro Line 3 Balewadi Station",
+      "Smart Street Pedestrian Plaza"
+    ],
+    "avg_price_per_sqft": 8900,
+    "historical_cagr_5yr": 9.1,
+    "rental_demand_index": 93
+  },
+  "Ravet": {
+    "name": "Ravet",
+    "overall_score": 85.7,
+    "lat": 18.6538,
+    "lng": 73.7483,
+    "base_sqft_price": 5800,
+    "sqft_std": 400,
+    "rental_yield_base": 4.4,
+    "scores": {
+      "education": 84,
+      "healthcare": 80,
+      "transport": 89,
+      "employment": 87,
+      "retail": 80,
+      "safety": 88,
+      "investment_potential": 92
+    },
+    "description": "Gateway to Mumbai-Pune Expressway offering high-growth affordable luxury. Massive infrastructure expansion making it a prime target for early-stage real estate investors.",
+    "upcoming_infra": [
+      "BRTS Dedicated Corridor",
+      "Bhakti Shakti to Mukai Chowk Elevated Flyover"
+    ],
+    "avg_price_per_sqft": 5950,
+    "historical_cagr_5yr": 9.6,
+    "rental_demand_index": 90
+  }
+}

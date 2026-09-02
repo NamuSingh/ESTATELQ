@@ -1,0 +1,30 @@
+{
+  "best_model": "Random Forest",
+  "best_r2": 0.9752,
+  "comparison": {
+    "Linear Regression": {
+      "MAE": 15.8199,
+      "RMSE": 21.8061,
+      "R2_Score": 0.9335
+    },
+    "Decision Tree": {
+      "MAE": 16.7438,
+      "RMSE": 22.0389,
+      "R2_Score": 0.932
+    },
+    "Random Forest": {
+      "MAE": 10.1116,
+      "RMSE": 13.317,
+      "R2_Score": 0.9752
+    }
+  },
+  "training_samples": 280,
+  "test_samples": 70,
+  "features": [
+    "location",
+    "total_sqft",
+    "bhk",
+    "bath",
+    "balcony"
+  ]
+}
