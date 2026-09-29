@@ -12,7 +12,7 @@ const LOCATIONS = [
 ];
 
 export function PredictorPage({ initialProperty, setActivePage }) {
-  const [location, setLocation] = useState(initialProperty?.location || 'Baner');
+  const [location, setLocation] = useState(initialProperty?.location || 'Aundh');
   const [totalSqft, setTotalSqft] = useState(initialProperty?.total_sqft || 1200);
   const [bhk, setBhk] = useState(initialProperty?.bhk || 2);
   const [bath, setBath] = useState(initialProperty?.bath || 2);
@@ -40,9 +40,19 @@ export function PredictorPage({ initialProperty, setActivePage }) {
       setLoading(false);
     }
   };
+  useEffect(() => {
+  if (!initialProperty) return;
+
+  setLocation(initialProperty.location || 'Aundh');
+  setTotalSqft(initialProperty.total_sqft || 1200);
+  setBhk(initialProperty.bhk || 2);
+  setBath(initialProperty.bath || 2);
+  setBalcony(initialProperty.balcony || 1);
+}, [initialProperty]);
 
   useEffect(() => {
     // Run initial prediction
+
     handlePredict();
   }, [location, bhk]);
 
@@ -58,7 +68,7 @@ export function PredictorPage({ initialProperty, setActivePage }) {
           AI-Powered Property Price Valuation
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-          Trained on 350+ validated transactions across Pune's top investment corridors using supervised multi-variable regression with 97.5% statistical accuracy.
+          Trained on 13,171 cleaned property records using supervised multi-variable regression.
         </p>
       </div>
 
@@ -198,9 +208,17 @@ export function PredictorPage({ initialProperty, setActivePage }) {
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-center shrink-0">
-                  <div className="text-[10px] uppercase font-bold text-brand-600 dark:text-brand-400">Confidence Score</div>
-                  <div className="text-2xl font-black text-brand-600 dark:text-brand-300">{prediction.confidence_score}%</div>
-                  <div className="text-[10px] text-slate-400">{prediction.model_used}</div>
+                  <div className="text-[10px] uppercase font-bold text-brand-600 dark:text-brand-400">
+  Model R²
+</div>
+
+<div className="text-2xl font-black text-brand-600 dark:text-brand-300">
+  {prediction.model_r2}
+</div>
+
+<div className="text-[10px] text-slate-400">
+  {prediction.model_used}
+</div>
                 </div>
               </div>
 
@@ -211,7 +229,9 @@ export function PredictorPage({ initialProperty, setActivePage }) {
                   <div className="text-lg font-bold text-slate-900 dark:text-white mt-1">
                     ₹{prediction.price_range?.min_price}L – ₹{prediction.price_range?.max_price}L
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">Based on ±1 RMSE standard error margin</div>
+                   <div className="text-[11px] text-slate-500 mt-0.5">
+  Estimated using a model-error margin derived from RMSE
+</div>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
@@ -272,11 +292,11 @@ export function PredictorPage({ initialProperty, setActivePage }) {
                   <tr className="bg-brand-500/5">
                     <td className="py-3 font-sans font-bold text-brand-600 dark:text-brand-400 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                      Random Forest Regressor
+                      Gradient Boosting Regressor
                     </td>
-                    <td className="py-3 text-slate-700 dark:text-slate-300">₹10.11 Lakhs</td>
-                    <td className="py-3 text-slate-700 dark:text-slate-300">₹13.32 Lakhs</td>
-                    <td className="py-3 font-bold text-emerald-500">0.9752</td>
+                    <td className="py-3 text-slate-700 dark:text-slate-300">₹36.23 Lakhs</td>
+                    <td className="py-3 text-slate-700 dark:text-slate-300">₹78.42 Lakhs</td>
+                    <td className="py-3 font-bold text-emerald-500">0.6872</td>
                     <td className="py-3 text-right font-sans">
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">
                         Production (Active)

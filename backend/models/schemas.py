@@ -14,9 +14,9 @@ class PredictResponse(BaseModel):
     currency: str = "Lakhs"
     price_per_sqft: float
     price_range: Dict[str, float]
-    confidence_score: float
+    model_r2: float
     location: str
-    historical_location_avg: float
+    historical_location_avg: Optional[float] = None
     valuation_verdict: str
     model_used: str
 

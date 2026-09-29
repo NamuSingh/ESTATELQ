@@ -28,7 +28,7 @@ export function Footer({ setActivePage }) {
             </h4>
             <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
               <li className="flex items-center gap-1.5 cursor-pointer hover:text-brand-500" onClick={() => setActivePage('predictor')}>
-                <Cpu className="w-3.5 h-3.5 text-brand-500" /> Random Forest Valuation
+                <Cpu className="w-3.5 h-3.5 text-brand-500" /> Gradient Boosting Valuation
               </li>
               <li className="flex items-center gap-1.5 cursor-pointer hover:text-brand-500" onClick={() => setActivePage('chat')}>
                 <Brain className="w-3.5 h-3.5 text-brand-500" /> RAG Conversational Advisor
@@ -64,7 +64,7 @@ export function Footer({ setActivePage }) {
             </h4>
             <div className="space-y-1.5 text-[11px] text-slate-400 font-mono">
               <div>⚡ FastAPI + Python 3.13</div>
-              <div>🧠 Scikit-Learn (R² 0.9752)</div>
+              <div>🧠 Scikit-Learn (R² 0.6872)</div>
               <div>🔍 FAISS & Sentence-Transformers</div>
               <div>🗺️ OpenStreetMap & Leaflet</div>
               <div>🎨 React 18 + Tailwind CSS + Recharts</div>

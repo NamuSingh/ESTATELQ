@@ -1,0 +1,40 @@
+{
+  "best_model": "Gradient Boosting",
+  "best_r2": 0.6872,
+  "comparison": {
+    "Linear Regression": {
+      "MAE": 42.189,
+      "RMSE": 89.5516,
+      "R2_Score": 0.5921
+    },
+    "Decision Tree": {
+      "MAE": 37.2723,
+      "RMSE": 86.7903,
+      "R2_Score": 0.6169
+    },
+    "Random Forest": {
+      "MAE": 36.243,
+      "RMSE": 82.7402,
+      "R2_Score": 0.6518
+    },
+    "Gradient Boosting": {
+      "MAE": 36.2266,
+      "RMSE": 78.4181,
+      "R2_Score": 0.6872
+    }
+  },
+  "training_samples": 10536,
+  "test_samples": 2635,
+  "features": [
+    "site_location",
+    "total_sqft",
+    "bhk",
+    "bath",
+    "balcony"
+  ],
+  "cross_validation": {
+    "folds": 5,
+    "mean_r2": 0.6049,
+    "std_r2": 0.0451
+  }
+}

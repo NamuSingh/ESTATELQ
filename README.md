@@ -6,10 +6,12 @@
 
 ## 🌟 Key Capabilities & Ecosystem
 
-1. 🏠 **Machine Learning Property Valuation (`model.joblib`)**:
-   - Supervised multi-variable regression with **$R^2 = 0.9752$** and **MAE of ₹10.11 Lakhs**.
-   - Compared against Linear Regression and Decision Trees.
-   - Computes fair market value, price per sq.ft, confidence intervals, and micro-market deviation benchmarks.
+1. 🏠 **Machine Learning Property Valuation (`estateiq_price_model.joblib`)**:
+   - Supervised multi-variable regression trained on **13,171 cleaned property records**, with a held-out test **$R^2 = 0.6872$** and **MAE of ₹36.23 Lakhs**.
+
+- Compared Linear Regression, Decision Tree, Random Forest, and Gradient Boosting models, with Gradient Boosting selected for the production valuation pipeline.
+
+- Computes estimated property value, price per sq.ft, an error-derived price range, and location benchmark comparisons.
 
 2. 🤖 **ESTATELQ AI Advisor (RAG Chatbot)**:
    - Built on **FAISS vector indexing** and multi-source knowledge retrieval (micro-market trends, tax laws Section 24b/80C, Buy vs Rent algorithms, and live listings).
@@ -49,7 +51,7 @@ ESTATELQ/
 │   │   ├── chat.py                  # POST /chat (RAG)
 │   │   └── stats.py                 # GET /market-stats
 │   ├── services/                    # Core business logic & AI models
-│   │   ├── ml_service.py            # Random Forest inference engine
+│   │   ├── ml_service.py            #  Gradient Boosting inference engine
 │   │   ├── recommendation_service.py# Cosine similarity vector matchmaker
 │   │   ├── analytics_service.py     # Loan amortization & compounding formulas
 │   │   └── location_service.py      # Multi-pillar scoring
@@ -59,9 +61,8 @@ ESTATELQ/
 │
 ├── ml/
 │   ├── train_model.py               # Model training, comparison & evaluation
-│   ├── model.joblib                 # Serialized production pipeline
-│   ├── preprocessing.joblib         # ColumnTransformer (StandardScaler + OneHotEncoder)
-│   └── model_metrics.json           # Evaluation metrics (MAE, RMSE, R²)
+│   ├── estateiq_price_model.joblib  # Serialized production pipeline
+│   └── estateiq_model_metrics.json   # Evaluation metrics (MAE, RMSE, R²)
 │
 ├── rag/
 │   ├── knowledge_base.py            # Curated investment guides, tax rules, and profiles
@@ -95,6 +96,7 @@ ESTATELQ/
 cd backend
 python main.py
 ```
+
 > The API will start on **`http://127.0.0.1:8000`**. You can explore the interactive Swagger documentation at **`http://127.0.0.1:8000/docs`**.
 
 ### 2. Start the React Frontend
@@ -103,6 +105,7 @@ python main.py
 cd frontend
 npm run dev
 ```
+
 > The frontend application will be live at **`http://localhost:5173`**.
 
 ---
@@ -110,7 +113,9 @@ npm run dev
 ## 📡 REST API Reference
 
 ### 1. ML Property Price Prediction
+
 `POST /predict`
+
 ```json
 {
   "location": "Baner",
@@ -120,7 +125,9 @@ npm run dev
   "balcony": 1
 }
 ```
+
 **Response:**
+
 ```json
 {
   "predicted_price": 97.08,
@@ -130,16 +137,18 @@ npm run dev
     "min_price": 86.42,
     "max_price": 107.74
   },
-  "confidence_score": 97.5,
+  "model_r2": 0.6872,
   "location": "Baner",
   "historical_location_avg": 8450,
   "valuation_verdict": "Attractive Value Deal (Priced below neighborhood average)",
-  "model_used": "Random Forest Regressor"
+  "model_used": "Gradient Boosting Regressor"
 }
 ```
 
 ### 2. Personalized Recommendations
+
 `POST /recommend`
+
 ```json
 {
   "budget_min": 60,
@@ -152,7 +161,9 @@ npm run dev
 ```
 
 ### 3. Investment & ROI Analytics
+
 `POST /investment-analysis`
+
 ```json
 {
   "property_price": 85.0,
@@ -166,7 +177,9 @@ npm run dev
 ```
 
 ### 4. RAG AI Advisor Chat
+
 `POST /chat`
+
 ```json
 {
   "message": "Which location has the highest rental yield in Pune?",
@@ -178,13 +191,15 @@ npm run dev
 
 ## 📊 ML Model Evaluation Benchmark
 
-| Model | MAE (Error) | RMSE | $R^2$ Score | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Random Forest Regressor** | **₹10.11 L** | **₹13.32 L** | **0.9752** | **Production (Active)** |
-| Linear Regression | ₹15.82 L | ₹21.81 L | 0.9335 | Baseline |
-| Decision Tree Regressor | ₹16.74 L | ₹22.04 L | 0.9320 | Baseline |
+| Model                           | MAE (Error)  | RMSE         | $R^2$ Score | Status                  |
+| :------------------------------ | :----------- | :----------- | :---------- | :---------------------- |
+| **Gradient Boosting Regressor** | **₹36.23 L** | **₹78.42 L** | **0.6872**  | **Production (Active)** |
+| Random Forest Regressor         | ₹36.24 L     | ₹82.74 L     | 0.6518      | Evaluated               |
+| Decision Tree Regressor         | ₹37.27 L     | ₹86.79 L     | 0.6169      | Baseline                |
+| Linear Regression               | ₹42.19 L     | ₹89.55 L     | 0.5921      | Baseline                |
 
 ---
 
 ## 🛡️ License
+
 Built with institutional real estate analytics standards for AI/ML engineering excellence.

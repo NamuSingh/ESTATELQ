@@ -10,7 +10,7 @@ def get_ml_service():
 @router.post("/predict", response_model=PredictResponse)
 def predict_property_price(req: PredictRequest, ml_service = Depends(get_ml_service)):
     """
-    Predict property price using the trained Machine Learning model (Random Forest / Best evaluated model).
+    Predict property price using the trained Gradient Boosting Regressor.
     """
     try:
         result = ml_service.predict_price(

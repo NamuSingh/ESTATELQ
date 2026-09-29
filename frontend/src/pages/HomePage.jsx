@@ -131,7 +131,7 @@ export function HomePage({
             <div className="p-3">
               <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Active Properties Analyzed</div>
               <div className="text-2xl font-black text-brand-600 dark:text-brand-400 mt-1">
-                {stats ? `${stats.total_properties}+` : '350+'}
+                {stats ? stats.total_properties : 350}
               </div>
               <div className="text-[11px] text-indigo-500 font-semibold mt-0.5">12 Prime Growth Hubs</div>
             </div>
@@ -150,7 +150,7 @@ export function HomePage({
               Estimate Property Price in Seconds
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Powered by our trained Random Forest Regressor (<code className="font-mono text-brand-500">R² = 0.9752</code>) evaluated across 350+ live market records.
+              Powered by our trained Gradient Boosting Regressor (<code className="font-mono text-brand-500">R² = 0.6872</code>), evaluated on the cleaned property dataset.
             </p>
           </div>
 
@@ -280,7 +280,7 @@ export function HomePage({
               1. ML Price Prediction
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Trained regression models (Random Forest, Linear Reg, Decision Tree) calculating micro-market valuations with sub-5% error margins.
+              Trained regression models evaluated on the cleaned property dataset, with Gradient Boosting selected for the production valuation pipeline.
             </p>
           </div>
 
@@ -380,7 +380,7 @@ export function HomePage({
             onClick={() => setActivePage('search')}
             className="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-500/10 text-brand-600 dark:text-brand-400 hover:bg-brand-500 hover:text-white transition-all flex items-center gap-1.5"
           >
-            <span>View All 350+ Properties</span>
+            <span>View All  Properties</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
