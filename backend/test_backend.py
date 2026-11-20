@@ -16,7 +16,7 @@ from backend.main import app
 
 def run_tests():
     print("[TEST] Running ESTATELQ Backend Verification Tests...")
-    
+
     with TestClient(app) as client:
         # 1. Health check
         res = client.get("/")
@@ -24,13 +24,16 @@ def run_tests():
         print("[PASS] GET /: Healthy")
 
         # 2. Predict Price
+
         predict_payload = {
-            "location": "Baner",
-            "total_sqft": 1200,
-            "bhk": 2,
-            "bath": 2,
-            "balcony": 1
-        }
+    "location": "Baner",
+    "area_type": "Super built-up  Area",
+    "total_sqft": 1200,
+    "bhk": 2,
+    "bath": 2,
+    "balcony": 1
+}
+
         res = client.post("/predict", json=predict_payload)
         assert res.status_code == 200, f"Predict failed: {res.text}"
         pred_data = res.json()

@@ -60,19 +60,19 @@ class RecommendationService:
         # Filter by minimum budget
         if budget_min is not None:
             candidates = candidates[
-                candidates["price"] >= budget_min * 0.85
+                candidates["price"] >= budget_min
             ]
 
         # Filter by maximum budget
         if budget_max is not None:
             candidates = candidates[
-                candidates["price"] <= budget_max * 1.20
+                candidates["price"] <= budget_max
             ]
 
         # Filter by minimum area
         if min_area is not None:
             candidates = candidates[
-                candidates["total_sqft"] >= min_area * 0.8
+                candidates["total_sqft"] >= min_area
             ]
 
         # Filter by property type
@@ -153,13 +153,16 @@ class RecommendationService:
         normalized_user = scaler.transform(user_df)
 
         # ---------------------------------------------------------
-        # 4. CALCULATE COSINE SIMILARITY
+        # 4. CALCULATE ACTUAL COSINE SIMILARITY
         # ---------------------------------------------------------
 
-        similarities = cosine_similarity(
+        raw_similarities = cosine_similarity(
             normalized_features,
             normalized_user
         ).flatten()
+
+        # Keep actual cosine similarity separately
+        candidates["similarity_score"] = raw_similarities
 
         # ---------------------------------------------------------
         # 5. LOCATION PREFERENCE BOOST
@@ -173,13 +176,22 @@ class RecommendationService:
                     else 0.0
                 )
             ).values
-
-            similarities += loc_boost
-
-        candidates["sim_score"] = similarities
+        else:
+            loc_boost = 0.0
 
         # ---------------------------------------------------------
-        # 6. LOCATION-DIVERSE RANKING
+        # 6. FINAL RECOMMENDATION SCORE
+        # ---------------------------------------------------------
+
+        # This score is used for ranking.
+        # It may be greater than 1 because it includes
+        # the location preference boost.
+        candidates["recommendation_score"] = (
+            candidates["similarity_score"] + loc_boost
+        )
+
+        # ---------------------------------------------------------
+        # 7. LOCATION-DIVERSE RANKING
         # ---------------------------------------------------------
 
         if preferred_locations:
@@ -191,11 +203,11 @@ class RecommendationService:
             for location in preferred_locations:
 
                 location_candidates = candidates[
-                    candidates["location"] == location
-                ].sort_values(
-                    by="sim_score",
-                    ascending=False
-                )
+                candidates["location"] == location
+            ].sort_values(
+        by="recommendation_score",
+        ascending=False
+)
 
                 if not location_candidates.empty:
                     ranked.append(
@@ -208,11 +220,11 @@ class RecommendationService:
             ]
 
             # Fill remaining recommendation slots
-            # using highest similarity.
+            # using highest recommendation score.
             remaining = candidates[
                 ~candidates.index.isin(selected_indices)
             ].sort_values(
-                by="sim_score",
+                by="recommendation_score",
                 ascending=False
             )
 
@@ -229,14 +241,14 @@ class RecommendationService:
         else:
 
             # If user did not select specific locations,
-            # simply return highest similarity properties.
+            # simply return highest recommendation scores.
             ranked = candidates.sort_values(
-                by="sim_score",
+                by="recommendation_score",
                 ascending=False
             ).head(top_n)
 
         # ---------------------------------------------------------
-        # 7. BUILD FINAL RESPONSE
+        # 8. BUILD FINAL RESPONSE
         # ---------------------------------------------------------
 
         results = []
@@ -245,25 +257,30 @@ class RecommendationService:
 
             prop_dict = row.to_dict()
 
-            # Convert similarity into a display score
-            sim = float(
+            # -----------------------------------------------------
+            # ACTUAL SIMILARITY SCORE
+            # -----------------------------------------------------
+
+            similarity = float(
                 round(
-                    min(
-                        0.99,
-                        max(
-                            0.65,
-                            prop_dict.get(
-                                "sim_score",
-                                0.85
-                            )
-                        )
-                    ),
-                    2
+                    prop_dict.get("similarity_score", 0.0),
+                    4
                 )
             )
 
             # -----------------------------------------------------
-            # Recommendation reasons
+            # FINAL RECOMMENDATION SCORE
+            # -----------------------------------------------------
+
+            recommendation_score = float(
+                round(
+                    prop_dict.get("recommendation_score", 0.0),
+                    4
+                )
+            )
+
+            # -----------------------------------------------------
+            # RECOMMENDATION REASONS
             # -----------------------------------------------------
 
             reasons = []
@@ -323,18 +340,25 @@ class RecommendationService:
                     f"neighborhood infrastructure score"
                 )
 
-            # Build explanation
+            # -----------------------------------------------------
+            # BUILD EXPLANATION
+            # -----------------------------------------------------
+
             reason_str = (
                 "Recommended because of its "
                 + ", ".join(reasons)
                 + "."
             )
 
-            prop_dict["similarity_score"] = sim
+            # -----------------------------------------------------
+            # ADD SCORES AND REASON TO RESPONSE
+            # -----------------------------------------------------
 
+            prop_dict["similarity_score"] = similarity
+            prop_dict["recommendation_score"] = recommendation_score
             prop_dict["recommendation_reason"] = reason_str
 
-            # Remove internal field
+            # Remove only the old internal field if present
             prop_dict.pop("sim_score", None)
 
             results.append(prop_dict)

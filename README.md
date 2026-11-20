@@ -7,7 +7,7 @@
 ## 🌟 Key Capabilities & Ecosystem
 
 1. 🏠 **Machine Learning Property Valuation (`estateiq_price_model.joblib`)**:
-   - Supervised multi-variable regression trained on **13,171 cleaned property records**, with a held-out test **$R^2 = 0.6872$** and **MAE of ₹36.23 Lakhs**.
+   - Supervised multi-variable regression trained on **13,171 cleaned property records**, with a held-out test **$R^2 = 0.7074$** and **MAE of ₹35.25 Lakhs**.
 
 - Compared Linear Regression, Decision Tree, Random Forest, and Gradient Boosting models, with Gradient Boosting selected for the production valuation pipeline.
 
@@ -193,7 +193,7 @@ npm run dev
 
 | Model                           | MAE (Error)  | RMSE         | $R^2$ Score | Status                  |
 | :------------------------------ | :----------- | :----------- | :---------- | :---------------------- |
-| **Gradient Boosting Regressor** | **₹36.23 L** | **₹78.42 L** | **0.6872**  | **Production (Active)** |
+| **Gradient Boosting Regressor** | **₹35.25 L** | **₹75.85 L** | **0.7074**  | **Production (Active)** |
 | Random Forest Regressor         | ₹36.24 L     | ₹82.74 L     | 0.6518      | Evaluated               |
 | Decision Tree Regressor         | ₹37.27 L     | ₹86.79 L     | 0.6169      | Baseline                |
 | Linear Regression               | ₹42.19 L     | ₹89.55 L     | 0.5921      | Baseline                |

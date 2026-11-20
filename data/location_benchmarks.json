@@ -14,10 +14,10 @@
     "median_price_per_sqft": 5217.82
   },
   "Anandnagar": {
-    "property_count": 137,
-    "avg_price_lakhs": 108.83,
-    "median_price_lakhs": 75.97,
-    "avg_price_per_sqft": 6942.3,
+    "property_count": 139,
+    "avg_price_lakhs": 109.56,
+    "median_price_lakhs": 76.1,
+    "avg_price_per_sqft": 7072.9,
     "median_price_per_sqft": 5443.26
   },
   "Aundh": {
@@ -35,11 +35,11 @@
     "median_price_per_sqft": 5756.69
   },
   "Balaji Nagar": {
-    "property_count": 138,
-    "avg_price_lakhs": 119.95,
-    "median_price_lakhs": 81.0,
-    "avg_price_per_sqft": 6702.17,
-    "median_price_per_sqft": 5669.7
+    "property_count": 139,
+    "avg_price_lakhs": 121.03,
+    "median_price_lakhs": 82.0,
+    "avg_price_per_sqft": 7191.54,
+    "median_price_per_sqft": 5672.73
   },
   "Baner": {
     "property_count": 139,
@@ -49,39 +49,39 @@
     "median_price_per_sqft": 5625.0
   },
   "Baner road": {
-    "property_count": 138,
-    "avg_price_lakhs": 118.47,
-    "median_price_lakhs": 74.47,
-    "avg_price_per_sqft": 6915.82,
-    "median_price_per_sqft": 5308.19
+    "property_count": 139,
+    "avg_price_lakhs": 118.29,
+    "median_price_lakhs": 75.0,
+    "avg_price_per_sqft": 6872.28,
+    "median_price_per_sqft": 5292.87
   },
   "Bhandarkar Road": {
-    "property_count": 138,
-    "avg_price_lakhs": 88.2,
-    "median_price_lakhs": 64.54,
-    "avg_price_per_sqft": 6008.17,
-    "median_price_per_sqft": 5200.56
+    "property_count": 139,
+    "avg_price_lakhs": 94.4,
+    "median_price_lakhs": 65.0,
+    "avg_price_per_sqft": 6209.91,
+    "median_price_per_sqft": 5243.99
   },
   "Bhavani Peth": {
-    "property_count": 136,
-    "avg_price_lakhs": 106.81,
-    "median_price_lakhs": 69.0,
-    "avg_price_per_sqft": 6416.58,
-    "median_price_per_sqft": 5201.97
+    "property_count": 139,
+    "avg_price_lakhs": 118.98,
+    "median_price_lakhs": 70.0,
+    "avg_price_per_sqft": 7065.53,
+    "median_price_per_sqft": 5216.69
   },
   "Bibvewadi": {
-    "property_count": 136,
-    "avg_price_lakhs": 109.99,
-    "median_price_lakhs": 77.38,
-    "avg_price_per_sqft": 6769.33,
-    "median_price_per_sqft": 5475.48
+    "property_count": 137,
+    "avg_price_lakhs": 116.95,
+    "median_price_lakhs": 78.0,
+    "avg_price_per_sqft": 7107.87,
+    "median_price_per_sqft": 5476.19
   },
   "Bopodi": {
-    "property_count": 137,
-    "avg_price_lakhs": 99.05,
+    "property_count": 138,
+    "avg_price_lakhs": 117.9,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6497.22,
-    "median_price_per_sqft": 5445.54
+    "avg_price_per_sqft": 6685.27,
+    "median_price_per_sqft": 5477.72
   },
   "Budhwar Peth": {
     "property_count": 137,
@@ -112,10 +112,10 @@
     "median_price_per_sqft": 5240.17
   },
   "Dapodi": {
-    "property_count": 135,
-    "avg_price_lakhs": 115.92,
-    "median_price_lakhs": 78.3,
-    "avg_price_per_sqft": 6621.84,
+    "property_count": 137,
+    "avg_price_lakhs": 120.62,
+    "median_price_lakhs": 80.0,
+    "avg_price_per_sqft": 6756.32,
     "median_price_per_sqft": 5508.32
   },
   "Deccan Gymkhana": {
@@ -140,11 +140,11 @@
     "median_price_per_sqft": 5256.29
   },
   "Dhayari Phata": {
-    "property_count": 137,
-    "avg_price_lakhs": 112.68,
+    "property_count": 138,
+    "avg_price_lakhs": 114.6,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6817.19,
-    "median_price_per_sqft": 5500.0
+    "avg_price_per_sqft": 7315.61,
+    "median_price_per_sqft": 5507.14
   },
   "Dhole Patil Road": {
     "property_count": 139,
@@ -161,10 +161,10 @@
     "median_price_per_sqft": 5800.02
   },
   "Fatima Nagar": {
-    "property_count": 134,
-    "avg_price_lakhs": 100.11,
+    "property_count": 135,
+    "avg_price_lakhs": 99.96,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6541.12,
+    "avg_price_per_sqft": 6498.07,
     "median_price_per_sqft": 5434.78
   },
   "Fergusson College Road": {
@@ -189,11 +189,11 @@
     "median_price_per_sqft": 5500.0
   },
   "Ghorpade Peth": {
-    "property_count": 137,
-    "avg_price_lakhs": 126.37,
+    "property_count": 138,
+    "avg_price_lakhs": 132.24,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 7221.3,
-    "median_price_per_sqft": 5676.86
+    "avg_price_per_sqft": 7400.86,
+    "median_price_per_sqft": 5720.5
   },
   "Ghorpadi": {
     "property_count": 138,
@@ -210,18 +210,18 @@
     "median_price_per_sqft": 5739.38
   },
   "Gultekdi": {
-    "property_count": 137,
-    "avg_price_lakhs": 143.67,
-    "median_price_lakhs": 72.0,
-    "avg_price_per_sqft": 6882.85,
-    "median_price_per_sqft": 5277.78
+    "property_count": 138,
+    "avg_price_lakhs": 151.68,
+    "median_price_lakhs": 72.8,
+    "avg_price_per_sqft": 7210.39,
+    "median_price_per_sqft": 5285.95
   },
   "Guruwar peth": {
-    "property_count": 136,
-    "avg_price_lakhs": 117.8,
-    "median_price_lakhs": 71.0,
-    "avg_price_per_sqft": 6588.13,
-    "median_price_per_sqft": 5206.91
+    "property_count": 139,
+    "avg_price_lakhs": 119.09,
+    "median_price_lakhs": 72.0,
+    "avg_price_per_sqft": 7064.86,
+    "median_price_per_sqft": 5208.33
   },
   "Hadapsar": {
     "property_count": 137,
@@ -245,11 +245,11 @@
     "median_price_per_sqft": 5235.66
   },
   "Jangali Maharaj Road": {
-    "property_count": 138,
-    "avg_price_lakhs": 88.25,
-    "median_price_lakhs": 65.5,
-    "avg_price_per_sqft": 6207.19,
-    "median_price_per_sqft": 5348.41
+    "property_count": 139,
+    "avg_price_lakhs": 87.7,
+    "median_price_lakhs": 65.01,
+    "avg_price_per_sqft": 6166.13,
+    "median_price_per_sqft": 5317.07
   },
   "Kalyani Nagar": {
     "property_count": 138,
@@ -266,39 +266,39 @@
     "median_price_per_sqft": 5487.92
   },
   "Karve Road": {
-    "property_count": 134,
-    "avg_price_lakhs": 121.95,
-    "median_price_lakhs": 79.1,
-    "avg_price_per_sqft": 7069.18,
-    "median_price_per_sqft": 5885.76
+    "property_count": 135,
+    "avg_price_lakhs": 126.79,
+    "median_price_lakhs": 80.0,
+    "avg_price_per_sqft": 7256.02,
+    "median_price_per_sqft": 5912.94
   },
   "Kasba Peth": {
-    "property_count": 137,
-    "avg_price_lakhs": 97.52,
+    "property_count": 138,
+    "avg_price_lakhs": 117.91,
     "median_price_lakhs": 70.0,
-    "avg_price_per_sqft": 6681.81,
-    "median_price_per_sqft": 5409.31
+    "avg_price_per_sqft": 6886.99,
+    "median_price_per_sqft": 5454.65
   },
   "Katraj": {
-    "property_count": 137,
-    "avg_price_lakhs": 106.81,
+    "property_count": 138,
+    "avg_price_lakhs": 113.28,
     "median_price_lakhs": 68.0,
-    "avg_price_per_sqft": 6932.23,
-    "median_price_per_sqft": 5607.48
+    "avg_price_per_sqft": 7227.06,
+    "median_price_per_sqft": 5613.26
   },
   "Khadaki": {
-    "property_count": 137,
-    "avg_price_lakhs": 125.76,
-    "median_price_lakhs": 78.0,
-    "avg_price_per_sqft": 6597.72,
-    "median_price_per_sqft": 5544.68
+    "property_count": 138,
+    "avg_price_lakhs": 125.93,
+    "median_price_lakhs": 78.5,
+    "avg_price_per_sqft": 6554.07,
+    "median_price_per_sqft": 5534.77
   },
   "Khadki": {
-    "property_count": 137,
-    "avg_price_lakhs": 91.73,
+    "property_count": 138,
+    "avg_price_lakhs": 91.64,
     "median_price_lakhs": 77.0,
-    "avg_price_per_sqft": 6383.38,
-    "median_price_per_sqft": 5509.96
+    "avg_price_per_sqft": 6342.41,
+    "median_price_per_sqft": 5492.97
   },
   "Kharadi": {
     "property_count": 138,
@@ -315,25 +315,25 @@
     "median_price_per_sqft": 5446.29
   },
   "Kondhwa Budruk": {
-    "property_count": 136,
-    "avg_price_lakhs": 119.4,
-    "median_price_lakhs": 77.63,
-    "avg_price_per_sqft": 6478.61,
-    "median_price_per_sqft": 5527.78
+    "property_count": 138,
+    "avg_price_lakhs": 129.26,
+    "median_price_lakhs": 78.22,
+    "avg_price_per_sqft": 7032.06,
+    "median_price_per_sqft": 5570.03
   },
   "Kondhwa Khurd": {
-    "property_count": 136,
-    "avg_price_lakhs": 112.02,
-    "median_price_lakhs": 67.5,
-    "avg_price_per_sqft": 6574.43,
-    "median_price_per_sqft": 5595.64
+    "property_count": 137,
+    "avg_price_lakhs": 125.07,
+    "median_price_lakhs": 69.0,
+    "avg_price_per_sqft": 6782.22,
+    "median_price_per_sqft": 5602.61
   },
   "Koregaon Park": {
-    "property_count": 137,
-    "avg_price_lakhs": 117.29,
+    "property_count": 138,
+    "avg_price_lakhs": 136.73,
     "median_price_lakhs": 65.0,
-    "avg_price_per_sqft": 6606.72,
-    "median_price_per_sqft": 5166.67
+    "avg_price_per_sqft": 6812.47,
+    "median_price_per_sqft": 5179.18
   },
   "Kothrud": {
     "property_count": 138,
@@ -343,11 +343,11 @@
     "median_price_per_sqft": 5158.55
   },
   "Law College Road": {
-    "property_count": 136,
-    "avg_price_lakhs": 109.92,
-    "median_price_lakhs": 85.0,
-    "avg_price_per_sqft": 6970.99,
-    "median_price_per_sqft": 5817.63
+    "property_count": 138,
+    "avg_price_lakhs": 115.94,
+    "median_price_lakhs": 85.5,
+    "avg_price_per_sqft": 7489.84,
+    "median_price_per_sqft": 5866.32
   },
   "Laxmi Road": {
     "property_count": 139,
@@ -392,11 +392,11 @@
     "median_price_per_sqft": 5476.04
   },
   "Model colony": {
-    "property_count": 137,
-    "avg_price_lakhs": 121.76,
+    "property_count": 138,
+    "avg_price_lakhs": 122.47,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6504.74,
-    "median_price_per_sqft": 5339.55
+    "avg_price_per_sqft": 6776.45,
+    "median_price_per_sqft": 5343.77
   },
   "Mukund Nagar": {
     "property_count": 139,
@@ -406,18 +406,18 @@
     "median_price_per_sqft": 5479.45
   },
   "Mundhawa": {
-    "property_count": 137,
-    "avg_price_lakhs": 110.96,
+    "property_count": 138,
+    "avg_price_lakhs": 129.0,
     "median_price_lakhs": 78.0,
-    "avg_price_per_sqft": 6922.98,
-    "median_price_per_sqft": 5690.91
+    "avg_price_per_sqft": 7305.93,
+    "median_price_per_sqft": 5698.76
   },
   "Nagar Road": {
-    "property_count": 136,
-    "avg_price_lakhs": 102.93,
-    "median_price_lakhs": 66.0,
-    "avg_price_per_sqft": 6289.2,
-    "median_price_per_sqft": 5216.78
+    "property_count": 137,
+    "avg_price_lakhs": 103.21,
+    "median_price_lakhs": 67.0,
+    "avg_price_per_sqft": 6246.42,
+    "median_price_per_sqft": 5208.33
   },
   "Nana Peth": {
     "property_count": 138,
@@ -427,11 +427,11 @@
     "median_price_per_sqft": 5054.07
   },
   "Narayan Peth": {
-    "property_count": 136,
-    "avg_price_lakhs": 104.94,
-    "median_price_lakhs": 70.5,
-    "avg_price_per_sqft": 6246.34,
-    "median_price_per_sqft": 5397.9
+    "property_count": 137,
+    "avg_price_lakhs": 106.91,
+    "median_price_lakhs": 71.0,
+    "avg_price_per_sqft": 6428.85,
+    "median_price_per_sqft": 5454.55
   },
   "Narayangaon": {
     "property_count": 138,
@@ -476,18 +476,18 @@
     "median_price_per_sqft": 5307.69
   },
   "Pirangut": {
-    "property_count": 138,
-    "avg_price_lakhs": 99.65,
-    "median_price_lakhs": 73.02,
-    "avg_price_per_sqft": 6798.48,
-    "median_price_per_sqft": 5706.65
+    "property_count": 139,
+    "avg_price_lakhs": 100.81,
+    "median_price_lakhs": 74.03,
+    "avg_price_per_sqft": 7343.38,
+    "median_price_per_sqft": 5714.29
   },
   "Prabhat Road": {
-    "property_count": 138,
-    "avg_price_lakhs": 118.63,
-    "median_price_lakhs": 75.25,
-    "avg_price_per_sqft": 6965.28,
-    "median_price_per_sqft": 5727.51
+    "property_count": 139,
+    "avg_price_lakhs": 118.79,
+    "median_price_lakhs": 75.5,
+    "avg_price_per_sqft": 6917.09,
+    "median_price_per_sqft": 5714.29
   },
   "Pune Railway Station": {
     "property_count": 139,
@@ -504,32 +504,32 @@
     "median_price_per_sqft": 5322.96
   },
   "Raviwar Peth": {
-    "property_count": 137,
-    "avg_price_lakhs": 108.31,
+    "property_count": 138,
+    "avg_price_lakhs": 112.96,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6495.82,
-    "median_price_per_sqft": 5555.56
+    "avg_price_per_sqft": 7727.52,
+    "median_price_per_sqft": 5569.44
   },
   "Sadashiv Peth": {
-    "property_count": 136,
-    "avg_price_lakhs": 112.98,
+    "property_count": 137,
+    "avg_price_lakhs": 117.63,
     "median_price_lakhs": 70.0,
-    "avg_price_per_sqft": 6158.9,
-    "median_price_per_sqft": 5331.25
+    "avg_price_per_sqft": 6342.05,
+    "median_price_per_sqft": 5334.63
   },
   "Sahakar Nagar": {
-    "property_count": 133,
-    "avg_price_lakhs": 103.16,
-    "median_price_lakhs": 69.0,
-    "avg_price_per_sqft": 6646.31,
+    "property_count": 135,
+    "avg_price_lakhs": 108.24,
+    "median_price_lakhs": 69.23,
+    "avg_price_per_sqft": 6909.84,
     "median_price_per_sqft": 5325.38
   },
   "Salunke Vihar": {
-    "property_count": 134,
-    "avg_price_lakhs": 106.79,
+    "property_count": 135,
+    "avg_price_lakhs": 107.11,
     "median_price_lakhs": 70.0,
-    "avg_price_per_sqft": 7268.88,
-    "median_price_per_sqft": 5620.52
+    "avg_price_per_sqft": 7585.41,
+    "median_price_per_sqft": 5625.0
   },
   "Sasson Road": {
     "property_count": 137,
@@ -539,11 +539,11 @@
     "median_price_per_sqft": 4897.96
   },
   "Satara Road": {
-    "property_count": 135,
-    "avg_price_lakhs": 104.08,
+    "property_count": 136,
+    "avg_price_lakhs": 112.14,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6370.56,
-    "median_price_per_sqft": 5474.45
+    "avg_price_per_sqft": 6599.45,
+    "median_price_per_sqft": 5487.23
   },
   "Senapati Bapat Road": {
     "property_count": 138,
@@ -553,18 +553,18 @@
     "median_price_per_sqft": 5256.45
   },
   "Shaniwar Peth": {
-    "property_count": 136,
-    "avg_price_lakhs": 95.92,
-    "median_price_lakhs": 67.5,
-    "avg_price_per_sqft": 6559.05,
-    "median_price_per_sqft": 5495.23
+    "property_count": 138,
+    "avg_price_lakhs": 103.59,
+    "median_price_lakhs": 68.0,
+    "avg_price_per_sqft": 7240.55,
+    "median_price_per_sqft": 5507.54
   },
   "Shivaji Nagar": {
-    "property_count": 136,
-    "avg_price_lakhs": 108.59,
+    "property_count": 138,
+    "avg_price_lakhs": 107.78,
     "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6683.54,
-    "median_price_per_sqft": 5977.8
+    "avg_price_per_sqft": 6594.97,
+    "median_price_per_sqft": 5938.97
   },
   "Shukrawar Peth": {
     "property_count": 138,
@@ -574,31 +574,31 @@
     "median_price_per_sqft": 5157.41
   },
   "Sinhagad Road": {
-    "property_count": 137,
-    "avg_price_lakhs": 123.21,
-    "median_price_lakhs": 75.0,
-    "avg_price_per_sqft": 6934.34,
-    "median_price_per_sqft": 5493.9
+    "property_count": 138,
+    "avg_price_lakhs": 127.75,
+    "median_price_lakhs": 76.5,
+    "avg_price_per_sqft": 7110.54,
+    "median_price_per_sqft": 5503.77
   },
   "Somwar Peth": {
-    "property_count": 137,
-    "avg_price_lakhs": 100.49,
-    "median_price_lakhs": 68.0,
-    "avg_price_per_sqft": 6259.49,
-    "median_price_per_sqft": 4990.18
+    "property_count": 138,
+    "avg_price_lakhs": 105.5,
+    "median_price_lakhs": 68.81,
+    "avg_price_per_sqft": 6471.49,
+    "median_price_per_sqft": 4995.09
   },
   "Swargate": {
-    "property_count": 136,
-    "avg_price_lakhs": 100.88,
-    "median_price_lakhs": 65.5,
-    "avg_price_per_sqft": 6449.2,
-    "median_price_per_sqft": 5263.04
+    "property_count": 138,
+    "avg_price_lakhs": 120.43,
+    "median_price_lakhs": 66.0,
+    "avg_price_per_sqft": 7224.32,
+    "median_price_per_sqft": 5353.63
   },
   "Tilak Road": {
-    "property_count": 135,
-    "avg_price_lakhs": 100.21,
-    "median_price_lakhs": 70.0,
-    "avg_price_per_sqft": 6602.75,
+    "property_count": 137,
+    "avg_price_lakhs": 105.49,
+    "median_price_lakhs": 71.32,
+    "avg_price_per_sqft": 6748.73,
     "median_price_per_sqft": 5524.86
   },
   "Uruli Devachi": {
@@ -665,11 +665,11 @@
     "median_price_per_sqft": 5197.89
   },
   "Yerawada": {
-    "property_count": 135,
-    "avg_price_lakhs": 96.67,
-    "median_price_lakhs": 65.0,
-    "avg_price_per_sqft": 6116.92,
-    "median_price_per_sqft": 5310.37
+    "property_count": 137,
+    "avg_price_lakhs": 106.57,
+    "median_price_lakhs": 66.0,
+    "avg_price_per_sqft": 6507.08,
+    "median_price_per_sqft": 5376.34
   },
   "other": {
     "property_count": 1,

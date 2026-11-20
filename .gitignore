@@ -47,3 +47,19 @@ yarn-error.log*
 *.swo
 .DS_Store
 Thumbs.db
+
+# Local Backup
+data/properties.json.backup
+# Local project backups and temporary checks
+ESTATELQ_BACKUP_*.zip
+*.patch
+diff_check.txt
+diff_stat.txt
+check_cleaning.py
+fix_rental_yields.py
+data/clean_committed_check.csv
+data/estateiq_pune_clean_before_derived_columns.csv
+# Local data validation and temporary comparison files
+data/properties_before_ai_yield_fix.json
+data/properties_github_copy.json
+diff-summary.txt

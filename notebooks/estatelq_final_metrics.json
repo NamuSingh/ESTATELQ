@@ -1,0 +1,17 @@
+{
+    "Random Forest Baseline": {
+        "MAE": 37.2976,
+        "RMSE": 92.5774,
+        "R2": 0.5137
+    },
+    "Random Forest Log Target": {
+        "MAE": 35.2425,
+        "RMSE": 84.4233,
+        "R2": 0.5956
+    },
+    "Gradient Boosting Log Target": {
+        "MAE": 35.0366,
+        "RMSE": 82.132,
+        "R2": 0.6173
+    }
+}

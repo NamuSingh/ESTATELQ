@@ -1,0 +1,30 @@
+{
+  "best_model": "Gradient Boosting",
+  "feature_count": 7,
+  "features": [
+    "site_location",
+    "area_type",
+    "total_sqft",
+    "bhk",
+    "bath",
+    "balcony",
+    "availability"
+  ],
+  "test_metrics": {
+    "MAE": 37.2237,
+    "RMSE": 87.1037,
+    "R2_Score": 0.5695
+  },
+  "cross_validation": {
+    "folds": 5,
+    "mean_r2": 0.5650,
+    "std_r2": 0.0297
+  },
+  "prediction_interval": {
+    "method": "Calibration residual interval",
+    "coverage_target": 0.9,
+    "lower_error": -73.17,
+    "upper_error": 78.14,
+    "test_coverage": 0.8862
+  }
+}

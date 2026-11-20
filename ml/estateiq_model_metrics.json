@@ -1,32 +1,33 @@
 {
   "best_model": "Gradient Boosting",
-  "best_r2": 0.6872,
+  "best_r2": 0.7074,
   "comparison": {
     "Linear Regression": {
-      "MAE": 42.189,
-      "RMSE": 89.5516,
-      "R2_Score": 0.5921
+      "MAE": 40.3527,
+      "RMSE": 86.8474,
+      "R2_Score": 0.6164
     },
     "Decision Tree": {
-      "MAE": 37.2723,
-      "RMSE": 86.7903,
-      "R2_Score": 0.6169
+      "MAE": 37.9653,
+      "RMSE": 95.1179,
+      "R2_Score": 0.5398
     },
     "Random Forest": {
-      "MAE": 36.243,
-      "RMSE": 82.7402,
-      "R2_Score": 0.6518
+      "MAE": 35.0421,
+      "RMSE": 80.3609,
+      "R2_Score": 0.6715
     },
     "Gradient Boosting": {
-      "MAE": 36.2266,
-      "RMSE": 78.4181,
-      "R2_Score": 0.6872
+      "MAE": 35.2535,
+      "RMSE": 75.8508,
+      "R2_Score": 0.7074
     }
   },
   "training_samples": 10536,
   "test_samples": 2635,
   "features": [
     "site_location",
+    "area_type",
     "total_sqft",
     "bhk",
     "bath",
@@ -34,7 +35,37 @@
   ],
   "cross_validation": {
     "folds": 5,
-    "mean_r2": 0.6049,
-    "std_r2": 0.0451
+    "mean_r2": 0.6203,
+    "std_r2": 0.0577
+  },
+  "prediction_interval": {
+    "method": "Calibration residual interval",
+    "coverage_target": 0.9,
+    "lower_error": -75.25288786712237,
+    "upper_error": 77.46854337710796,
+    "test_coverage": 0.890400604686319
+  },
+  "model_comparison": {
+    "six_feature": {
+      "MAE": 37.824286566697616,
+      "RMSE": 89.99021130116672,
+      "R2": 0.5405262318539354
+    },
+    "seven_feature": {
+      "MAE": 37.22370531277005,
+      "RMSE": 87.1036992566476,
+      "R2": 0.5695295162429761
+    }
+  },
+  "seven_feature_cv": {
+    "fold_r2_scores": [
+      0.5800417191456548,
+      0.6088149841866934,
+      0.5618015967628778,
+      0.5184936976064338,
+      0.5558740613834301
+    ],
+    "mean_r2": 0.565005211817018,
+    "std_r2": 0.029672730644631367
   }
 }

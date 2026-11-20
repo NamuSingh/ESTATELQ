@@ -1,5 +1,8 @@
 import os
 import sys
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Ensure stdout handles unicode if possible
 if hasattr(sys.stdout, "reconfigure"):
@@ -20,21 +23,24 @@ if BASE_DIR not in sys.path:
 from backend.services.ml_service import MLService
 from backend.services.recommendation_service import RecommendationService
 from backend.services.location_service import LocationService
+from backend.services.transit_service import TransitService
 from rag.chatbot import RAGChatbot
 
 # Global service instances
 ml_service: MLService = None
 rec_service: RecommendationService = None
 loc_service: LocationService = None
+transit_service: TransitService = None
 rag_chatbot: RAGChatbot = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    global ml_service, rec_service, loc_service, rag_chatbot
+    global ml_service, rec_service, loc_service, rag_chatbot, transit_service
     print("[INIT] Initializing ESTATELQ Backend Services...")
     ml_service = MLService(BASE_DIR)
     rec_service = RecommendationService(BASE_DIR)
     loc_service = LocationService(BASE_DIR)
+    transit_service = TransitService(BASE_DIR)
     rag_chatbot = RAGChatbot(BASE_DIR)
     print("[READY] All AI & Data Services Loaded.")
     yield
@@ -65,6 +71,7 @@ from backend.routes.properties import router as properties_router
 from backend.routes.locations import router as locations_router
 from backend.routes.chat import router as chat_router
 from backend.routes.stats import router as stats_router
+from backend.routes.transit import router as transit_router
 
 app.include_router(predict_router)
 app.include_router(recommend_router)
@@ -74,6 +81,7 @@ app.include_router(properties_router)
 app.include_router(locations_router)
 app.include_router(chat_router)
 app.include_router(stats_router)
+app.include_router(transit_router)
 
 @app.get("/", tags=["Health Check"])
 def root():

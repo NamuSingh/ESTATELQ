@@ -35,7 +35,13 @@ def load_all_documents(project_root):
                 "title": f"Location Intelligence: {loc_name}",
                 "category": "Location Profile",
                 "content": doc_text,
-                "metadata": {"location": loc_name, "type": "location"}
+                "metadata": {
+                "location": loc_name,
+                "type": "location",
+                "source_type": "estateiq_location_data",
+                "source_name": "ESTATELQ locations.json",
+                "evidence_status": "project_dataset"
+}
             })
 
     # 2. Real Estate Investment Guides & Financial Rules
@@ -53,7 +59,13 @@ def load_all_documents(project_root):
                 "- High-End Central Corridors (Koregaon Park, Kothrud, Kalyani Nagar): Yields range between 2.8% to 3.5%, but offer higher capital stability.\n"
                 "A rental yield above 4% is considered strong for residential real estate."
             ),
-            "metadata": {"type": "guide", "topic": "rental_yield"}
+            "metadata": {
+    "type": "guide",
+    "topic": "rental_yield",
+    "source_type": "project_guidance",
+    "source_name": "ESTATELQ Investment Knowledge Base",
+    "evidence_status": "project_guidance"
+}
         },
         {
             "id": "guide_buy_vs_rent",
@@ -67,7 +79,13 @@ def load_all_documents(project_root):
                 "- P/R Ratio 21+: Renting is financially more efficient; invest the down payment difference into index funds or diversified equities.\n"
                 "Key Factors to Consider: Expected tenure of stay, job mobility, tax deductions on home loan interest (Section 24b up to INR 2 Lakhs/year), and principal repayment (Section 80C up to INR 1.5 Lakhs/year)."
             ),
-            "metadata": {"type": "guide", "topic": "buy_vs_rent"}
+            "metadata": {
+    "type": "guide",
+    "topic": "buy_vs_rent",
+    "source_type": "project_guidance",
+    "source_name": "ESTATELQ Investment Knowledge Base",
+    "evidence_status": "project_guidance"
+}
         },
         {
             "id": "guide_taxation_real_estate",
@@ -80,7 +98,13 @@ def load_all_documents(project_root):
                 "3. Stamp Duty & Registration in Maharashtra: Typically 6% (5% Stamp Duty + 1% Metro Cess / LBT) + 1% Registration fee (capped at INR 30,000 for residential purchase).\n"
                 "4. Long-Term Capital Gains (LTCG): Holding property for >24 months qualifies for LTCG, taxed at 12.5% without indexation (or grandfathering provisions under Finance Act 2024)."
             ),
-            "metadata": {"type": "guide", "topic": "taxation"}
+            "metadata": {
+    "type": "guide",
+    "topic": "taxation",
+    "source_type": "project_guidance",
+    "source_name": "ESTATELQ Investment Knowledge Base",
+    "evidence_status": "project_guidance"
+}
         },
         {
             "id": "guide_roi_and_cagr",
@@ -93,7 +117,13 @@ def load_all_documents(project_root):
                 "Total ROI % = [(Capital Gain + Cumulative Net Rent) / Initial Total Equity Invested] * 100.\n"
                 "High growth corridors in West & East Pune (Baner, Wakad, Kharadi, Ravet) historically exhibit 7.5% to 9.5% annual capital appreciation due to metro expansions and IT SEZ expansions."
             ),
-            "metadata": {"type": "guide", "topic": "roi"}
+            "metadata": {
+    "type": "guide",
+    "topic": "roi",
+    "source_type": "project_guidance",
+    "source_name": "ESTATELQ Investment Knowledge Base",
+    "evidence_status": "project_guidance"
+}
         },
         {
             "id": "guide_risk_assessment",
@@ -107,7 +137,13 @@ def load_all_documents(project_root):
                 "4. Developer Reputation & Construction Stage: Ready-to-move homes carry near zero delivery risk; under-construction homes need RERA verification.\n"
                 "5. Liquidity Score: Time required to resell or rent out (highest in 2 BHK Baner/Wakad/Kharadi units)."
             ),
-            "metadata": {"type": "guide", "topic": "risk"}
+            "metadata": {
+    "type": "guide",
+    "topic": "risk",
+    "source_type": "project_guidance",
+    "source_name": "ESTATELQ Investment Knowledge Base",
+    "evidence_status": "project_guidance"
+}
         }
     ]
     docs.extend(guides)
@@ -118,7 +154,7 @@ def load_all_documents(project_root):
             properties = json.load(f)
             
         # Add summary documentation for distinct projects
-        for p in properties[:50]:
+        for p in properties:
             amenities_str = ", ".join(p.get("amenities", [])[:6])
             prop_doc = (
                 f"Property Listing: {p.get('name')}\n"
@@ -135,7 +171,14 @@ def load_all_documents(project_root):
                 "title": p.get('name'),
                 "category": "Property Listing",
                 "content": prop_doc,
-                "metadata": {"property_id": p.get("id"), "location": p.get("location"), "type": "property"}
+                "metadata": {
+    "property_id": p.get("id"),
+    "location": p.get("location"),
+    "type": "property",
+    "source_type": "estateiq_property_data",
+    "source_name": "ESTATELQ properties.json",
+    "evidence_status": "project_dataset"
+}
             })
 
     return docs

@@ -1,371 +1,450 @@
-import React, { useState, useEffect } from 'react';
-import {
-  TrendingUp, Calculator, ShieldCheck, DollarSign,
-  Calendar, Layers, Sparkles, RefreshCw, ArrowUpRight, BarChart3
-} from 'lucide-react';
-import {
-  AreaChart, Area, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, Legend, LineChart, Line
-} from 'recharts';
-import { api } from '../api/client';
-import { formatCurrency, formatINR, formatPercent } from '../utils/formatters';
-import { RiskBadge } from '../components/InvestmentScoreBadge';
 
-export function AnalyticsPage() {
-  const [purchasePrice, setPurchasePrice] = useState(85.0); // in Lakhs
-  const [monthlyRent, setMonthlyRent] = useState(28000); // INR
+import React, { useState } from 'react';
+
+const API_BASE_URL = 'http://127.0.0.1:8000';
+
+const formatINR = (value) => {
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) return '—';
+
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(number);
+};
+
+async function postJSON(endpoint, payload) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(`${endpoint} failed (${response.status}): ${message}`);
+  }
+
+  return response.json();
+}
+
+function InputField({ label, value, onChange, min, max, step = '1' }) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm text-slate-400">{label}</span>
+      <input
+        type="number"
+        value={value}
+        min={min}
+        max={max}
+        step={step}
+        onChange={(event) => onChange(event.target.value)}
+        required
+        className="w-full rounded-xl border border-slate-700 bg-slate-800 p-3 text-white outline-none focus:border-indigo-500"
+      />
+    </label>
+  );
+}
+
+function ResultCard({ label, value, color, detail }) {
+  return (
+    <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+      <p className="text-xs font-semibold text-slate-400">{label}</p>
+      <p className={`mt-2 break-words text-2xl font-black ${color}`}>
+        {value}
+      </p>
+      {detail && <p className="mt-2 text-xs text-slate-500">{detail}</p>}
+    </div>
+  );
+}
+
+function DetailRow({ label, value }) {
+  return (
+    <div className="flex items-start justify-between gap-4 border-b border-slate-800 py-3 last:border-b-0">
+      <span className="text-sm text-slate-400">{label}</span>
+      <span className="text-right text-sm font-semibold">{value}</span>
+    </div>
+  );
+}
+
+export default function AnalyticsPage() {
+  const [purchasePrice, setPurchasePrice] = useState(85);
+  const [monthlyRent, setMonthlyRent] = useState(28000);
+  const [vacancyRate, setVacancyRate] = useState(5);
   const [downPaymentPct, setDownPaymentPct] = useState(20);
   const [interestRate, setInterestRate] = useState(8.5);
   const [tenureYears, setTenureYears] = useState(20);
-  const [holdingYears, setHoldingYears] = useState(10);
-  const [growthRate, setGrowthRate] = useState(8.5); // % annual appreciation
+  const [holdingYears, setHoldingYears] = useState(5);
+  const [growthRate, setGrowthRate] = useState(8);
   const [annualMaintenance, setAnnualMaintenance] = useState(24000);
 
   const [analysis, setAnalysis] = useState(null);
   const [futurePriceData, setFuturePriceData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [futureError, setFutureError] = useState('');
 
-  const runAnalysis = async () => {
+  const runAnalysis = async (event) => {
+    event.preventDefault();
+
     setLoading(true);
+    setError('');
+    setFutureError('');
+    setAnalysis(null);
+    setFuturePriceData(null);
+
     try {
-      const [invRes, futureRes] = await Promise.all([
-        api.analyzeInvestment({
-          property_price: Number(purchasePrice),
-          monthly_rent: Number(monthlyRent),
-          down_payment_percent: Number(downPaymentPct),
-          loan_interest_rate: Number(interestRate),
-          loan_tenure_years: Number(tenureYears),
-          holding_period_years: Number(holdingYears),
-          expected_appreciation_rate: Number(growthRate),
-          annual_maintenance_tax: Number(annualMaintenance)
-        }),
-        api.predictFuturePrice({
+      // First, calculate the investment analysis.
+      const investmentResult = await postJSON('/investment-analysis', {
+        property_price: Number(purchasePrice),
+        monthly_rent: Number(monthlyRent),
+        vacancy_rate_percent: Number(vacancyRate),
+        down_payment_percent: Number(downPaymentPct),
+        loan_interest_rate: Number(interestRate),
+        loan_tenure_years: Number(tenureYears),
+        holding_period_years: Number(holdingYears),
+        expected_appreciation_rate: Number(growthRate),
+        annual_maintenance_tax: Number(annualMaintenance),
+      });
+
+      setAnalysis(investmentResult);
+
+      // Calculate future property values separately.
+      try {
+        const futureResult = await postJSON('/future-price', {
           current_price: Number(purchasePrice),
           annual_growth_rate: Number(growthRate),
-          years_list: [1, 3, 5, 7, 10]
-        })
-      ]);
-      setAnalysis(invRes);
-      setFuturePriceData(futureRes);
+          years_list: [1, 3, 5, 7, 10],
+        });
+
+        setFuturePriceData(futureResult);
+      } catch (futureErr) {
+        console.error('Future-price request failed:', futureErr);
+        setFutureError(futureErr.message);
+      }
     } catch (err) {
-      console.error('Analytics calculation error:', err);
+      console.error('Investment-analysis request failed:', err);
+      setError(err.message || 'Unable to calculate investment analysis.');
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    runAnalysis();
-  }, [purchasePrice, monthlyRent, downPaymentPct, interestRate, tenureYears, holdingYears, growthRate, annualMaintenance]);
-
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-      {/* 1. Header Banner */}
-      <div>
-        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">
-          <TrendingUp className="w-4 h-4" />
-          <span>Institutional Financial Modeling</span>
-        </div>
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white">
-          Real Estate Investment & 10-Year ROI Calculator
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-          Simulate multi-year cashflows, loan amortization, gross/net rental yields, and compounding future capital value.
-        </p>
-      </div>
+    <main className="min-h-screen bg-slate-950 p-4 text-white md:p-8">
+      <div className="mx-auto max-w-7xl space-y-6">
 
-      {/* 2. Interactive Input Panel */}
-      <div className="glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Calculator className="w-4 h-4 text-brand-500" />
-          Investment Assumptions & Capital Structure
-        </h3>
+        <header>
+          <h1 className="text-3xl font-black">ROI Analytics</h1>
+          <p className="mt-2 text-slate-400">
+            Analyze rental income, mortgage costs and property growth.
+          </p>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 text-xs">
-          {/* Purchase Price */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Property Cost: <span className="text-brand-600 dark:text-brand-400">₹{purchasePrice} Lakhs</span>
-            </label>
-            <input
-              type="range"
-              min="30"
-              max="400"
-              step="5"
+        {/* Investment input form */}
+        <form
+          onSubmit={runAnalysis}
+          className="rounded-2xl border border-slate-800 bg-slate-900 p-6"
+        >
+          <h2 className="mb-5 text-xl font-bold">
+            Investment Parameters
+          </h2>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <InputField
+              label="Property Price (₹ lakh)"
               value={purchasePrice}
-              onChange={(e) => setPurchasePrice(Number(e.target.value))}
-              className="w-full accent-brand-500 cursor-pointer"
+              onChange={setPurchasePrice}
+              min="1"
             />
-          </div>
 
-          {/* Monthly Rent */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Monthly Rent: <span className="text-emerald-500">₹{monthlyRent.toLocaleString('en-IN')}/mo</span>
-            </label>
-            <input
-              type="range"
-              min="10000"
-              max="150000"
-              step="2000"
+            <InputField
+              label="Monthly Rent (₹)"
               value={monthlyRent}
-              onChange={(e) => setMonthlyRent(Number(e.target.value))}
-              className="w-full accent-emerald-500 cursor-pointer"
+              onChange={setMonthlyRent}
+              min="0"
             />
-          </div>
 
-          {/* Down Payment */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Down Payment: <span className="text-brand-600 dark:text-brand-400">{downPaymentPct}%</span> ({formatCurrency((purchasePrice * downPaymentPct) / 100)})
-            </label>
-            <input
-              type="range"
-              min="10"
-              max="80"
-              step="5"
+            <InputField
+              label="Vacancy Rate (%)"
+              value={vacancyRate}
+              onChange={setVacancyRate}
+              min="0"
+              max="50"
+            />
+
+            <InputField
+              label="Down Payment (%)"
               value={downPaymentPct}
-              onChange={(e) => setDownPaymentPct(Number(e.target.value))}
-              className="w-full accent-brand-500 cursor-pointer"
+              onChange={setDownPaymentPct}
+              min="0"
+              max="100"
             />
-          </div>
 
-          {/* Interest Rate */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Loan Interest Rate: <span className="text-rose-500">{interestRate}% p.a.</span>
-            </label>
-            <input
-              type="range"
-              min="6.5"
-              max="13.0"
-              step="0.1"
+            <InputField
+              label="Loan Interest Rate (%)"
               value={interestRate}
-              onChange={(e) => setInterestRate(Number(e.target.value))}
-              className="w-full accent-rose-500 cursor-pointer"
-            />
-          </div>
-
-          {/* Loan Tenure */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Loan Tenure: <span className="text-slate-900 dark:text-white">{tenureYears} Years</span>
-            </label>
-            <input
-              type="range"
-              min="5"
-              max="30"
-              step="1"
-              value={tenureYears}
-              onChange={(e) => setTenureYears(Number(e.target.value))}
-              className="w-full accent-brand-500 cursor-pointer"
-            />
-          </div>
-
-          {/* Holding Period */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Holding Horizon: <span className="text-slate-900 dark:text-white">{holdingYears} Years</span>
-            </label>
-            <input
-              type="range"
+              onChange={setInterestRate}
               min="1"
               max="20"
-              step="1"
+              step="0.1"
+            />
+
+            <InputField
+              label="Loan Tenure (years)"
+              value={tenureYears}
+              onChange={setTenureYears}
+              min="1"
+              max="30"
+            />
+
+            <InputField
+              label="Holding Period (years)"
               value={holdingYears}
-              onChange={(e) => setHoldingYears(Number(e.target.value))}
-              className="w-full accent-brand-500 cursor-pointer"
+              onChange={setHoldingYears}
+              min="1"
+              max="25"
             />
-          </div>
 
-          {/* Annual Appreciation Rate */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Expected CAGR: <span className="text-indigo-500">{growthRate}% per year</span>
-            </label>
-            <input
-              type="range"
-              min="2.0"
-              max="15.0"
-              step="0.5"
+            <InputField
+              label="Expected Appreciation (%)"
               value={growthRate}
-              onChange={(e) => setGrowthRate(Number(e.target.value))}
-              className="w-full accent-indigo-500 cursor-pointer"
+              onChange={setGrowthRate}
+              min="0"
+              max="30"
+              step="0.1"
             />
-          </div>
 
-          {/* Annual Maintenance */}
-          <div>
-            <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Annual Tax & Maintenance: <span className="text-slate-900 dark:text-white">₹{annualMaintenance.toLocaleString('en-IN')}/yr</span>
-            </label>
-            <input
-              type="range"
-              min="6000"
-              max="80000"
-              step="2000"
+            <InputField
+              label="Annual Maintenance & Tax (₹)"
               value={annualMaintenance}
-              onChange={(e) => setAnnualMaintenance(Number(e.target.value))}
-              className="w-full accent-brand-500 cursor-pointer"
+              onChange={setAnnualMaintenance}
+              min="0"
             />
           </div>
-        </div>
-      </div>
 
-      {/* 3. Output Metrics Grid */}
-      {analysis && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="glass-panel p-5 rounded-2xl">
-            <div className="text-xs font-semibold text-slate-400">Gross Rental Yield</div>
-            <div className="text-3xl font-black text-emerald-500 mt-1">
-              {analysis.gross_rental_yield_percent}%
-            </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
-              Net Yield: <span className="font-bold text-slate-700 dark:text-slate-300">{analysis.net_rental_yield_percent}%</span>
-            </div>
-          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-6 rounded-xl bg-indigo-600 px-6 py-3 font-bold hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? 'Calculating...' : 'Calculate Investment Analysis'}
+          </button>
 
-          <div className="glass-panel p-5 rounded-2xl">
-            <div className="text-xs font-semibold text-slate-400">Monthly Mortgage EMI</div>
-            <div className="text-3xl font-black text-rose-500 mt-1">
-              {formatINR(analysis.monthly_emi_inr)}
-            </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
-              Loan Principal: ₹{analysis.loan_amount_lakhs}L
-            </div>
-          </div>
+          {error && (
+            <p className="mt-4 break-words rounded-lg bg-red-950 p-3 text-sm text-red-300">
+              {error}
+            </p>
+          )}
+        </form>
 
-          <div className="glass-panel p-5 rounded-2xl">
-            <div className="text-xs font-semibold text-slate-400">Future Value ({holdingYears} Yrs)</div>
-            <div className="text-3xl font-black text-brand-600 dark:text-brand-400 mt-1">
-              {formatCurrency(analysis.future_property_value_lakhs)}
-            </div>
-            <div className="text-[11px] text-emerald-500 font-semibold mt-0.5">
-              +₹{analysis.total_profit_lakhs}L Estimated Net Profit
-            </div>
-          </div>
+        {/* Investment results */}
+        {analysis && (
+          <section className="space-y-6">
+            <h2 className="text-2xl font-black">Investment Results</h2>
 
-          <div className="glass-panel p-5 rounded-2xl">
-            <div className="text-xs font-semibold text-slate-400">Estimated Total ROI</div>
-            <div className="text-3xl font-black text-indigo-500 mt-1">
-              {analysis.estimated_roi_percent}%
-            </div>
-            <div className="mt-1">
-              <RiskBadge level={analysis.investment_risk_level} />
-            </div>
-          </div>
-        </div>
-      )}
+            {/* Result cards */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <ResultCard
+                label="Monthly Rent"
+                value={`${formatINR(monthlyRent)}/month`}
+                color="text-emerald-400"
+              />
 
-      {/* 4. Future Property Price Prediction Compounding Line Chart */}
-      {analysis?.yearly_projections && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Compounding Chart (8 cols) */}
-          <div className="lg:col-span-8 glass-panel p-6 sm:p-8 rounded-3xl space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-brand-500" />
-                  Property Value & Equity Accumulation Over Time
+              <ResultCard
+                label="Monthly Mortgage EMI"
+                value={formatINR(analysis.monthly_emi_inr)}
+                color="text-rose-400"
+                detail={`Loan Principal: ₹${analysis.loan_amount_lakhs} lakh`}
+              />
+
+              <ResultCard
+                label="Net Rental Yield"
+                value={`${Number(analysis.net_rental_yield_percent).toFixed(2)}%`}
+                color="text-sky-400"
+              />
+
+              <ResultCard
+                label="Estimated ROI on Net Cash Invested"
+                value={`${Number(analysis.estimated_roi_percent).toFixed(2)}%`}
+                color="text-indigo-400"
+                detail="Projected profit relative to cash invested after rental income."
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+              {/* Investment overview */}
+              <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+                <h3 className="mb-4 text-lg font-bold">
+                  Investment Overview
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Formula: <code className="font-mono text-brand-500">Future Value = Present Value × (1 + Growth Rate)^Years</code>
-                </p>
-              </div>
-              <span className="text-xs font-bold text-indigo-500 bg-indigo-500/10 px-2.5 py-1 rounded-lg">
-                {growthRate}% Annual Growth
-              </span>
-            </div>
 
-            <div className="h-80 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={analysis.yearly_projections} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="colorVal" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#6366F1" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#6366F1" stopOpacity={0}/>
-                    </linearGradient>
-                    <linearGradient id="colorProfit" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10B981" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#10B981" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.2} />
-                  <XAxis dataKey="year" tickFormatter={(y) => `Year ${y}`} tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                  <YAxis tickFormatter={(v) => `₹${v}L`} tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '0.75rem', fontSize: '12px', color: '#fff' }}
-                    formatter={(val, name) => [
-                      `₹${val} Lakhs`,
-                      name === 'property_value' ? 'Property Value' : name === 'equity_accumulated' ? 'Net Equity' : 'Cumulative Profit'
-                    ]}
-                  />
-                  <Legend />
-                  <Area type="monotone" dataKey="property_value" stroke="#6366F1" fillOpacity={1} fill="url(#colorVal)" name="Property Value" />
-                  <Area type="monotone" dataKey="equity_accumulated" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.1} name="Net Equity" />
-                  <Area type="monotone" dataKey="cumulative_profit" stroke="#10B981" fillOpacity={1} fill="url(#colorProfit)" name="Cumulative Profit" />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
+                <DetailRow
+                  label="Purchase Price"
+                  value={`₹${analysis.purchase_price_lakhs} lakh`}
+                />
 
-          {/* Compounding Scenario Cards (4 cols) */}
-          <div className="lg:col-span-4 glass-panel p-6 sm:p-8 rounded-3xl space-y-4 flex flex-col justify-between">
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
-                <Sparkles className="w-4 h-4 text-accent-purple" />
-                Scenario Stress-Testing (5-Yr Projections)
-              </h3>
-              <p className="text-xs text-slate-400 mb-6">Evaluating conservative, base, and bullish scenarios</p>
+                <DetailRow
+                  label="Down Payment"
+                  value={`₹${analysis.down_payment_lakhs} lakh`}
+                />
 
-              {futurePriceData && (
-                <div className="space-y-3.5">
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
-                    <div className="flex justify-between text-xs font-semibold text-slate-400">
-                      <span>Conservative ({Math.max(2.0, growthRate - 2.5)}% CAGR)</span>
-                      <span className="text-slate-600 dark:text-slate-300">5 Years</span>
-                    </div>
-                    <div className="text-lg font-black text-slate-900 dark:text-white mt-1">
-                      ₹{futurePriceData.conservative_5yr} Lakhs
-                    </div>
-                  </div>
+                <DetailRow
+                  label="Loan Amount"
+                  value={`₹${analysis.loan_amount_lakhs} lakh`}
+                />
 
-                  <div className="p-3.5 rounded-xl bg-brand-500/10 border border-brand-500/30">
-                    <div className="flex justify-between text-xs font-semibold text-brand-600 dark:text-brand-300">
-                      <span>Moderate Base ({growthRate}% CAGR)</span>
-                      <span>5 Years</span>
-                    </div>
-                    <div className="text-xl font-black text-brand-600 dark:text-brand-400 mt-1">
-                      ₹{futurePriceData.moderate_5yr} Lakhs
-                    </div>
-                  </div>
+                <DetailRow
+                  label="Gross Rental Yield"
+                  value={`${analysis.gross_rental_yield_percent}%`}
+                />
 
-                  <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-                    <div className="flex justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                      <span>Aggressive Tech Hub ({growthRate + 3.0}% CAGR)</span>
-                      <span>5 Years</span>
-                    </div>
-                    <div className="text-lg font-black text-emerald-500 mt-1">
-                      ₹{futurePriceData.aggressive_5yr} Lakhs
-                    </div>
-                  </div>
+                <DetailRow
+                  label="Net Rental Yield"
+                  value={`${analysis.net_rental_yield_percent}%`}
+                />
+
+                <DetailRow
+                  label="Future Property Value"
+                  value={`₹${analysis.future_property_value_lakhs} lakh`}
+                />
+
+                <DetailRow
+                  label="Total Projected Profit"
+                  value={`₹${analysis.total_profit_lakhs} lakh`}
+                />
+
+                <div className="mt-5 rounded-xl bg-slate-800 p-4">
+                  <p className="font-semibold">
+                    Risk Level: {analysis.investment_risk_level}
+                  </p>
+
+                  <p className="mt-2 text-sm text-slate-300">
+                    {analysis.risk_explanation}
+                  </p>
                 </div>
-              )}
+              </section>
+
+              {/* Future property value */}
+              <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+                <h3 className="mb-4 text-lg font-bold">
+                  Future Property Value
+                </h3>
+
+                {futureError && (
+                  <p className="mb-3 break-words text-sm text-amber-300">
+                    Future-price projections are unavailable: {futureError}
+                  </p>
+                )}
+
+                {futurePriceData?.predictions?.length > 0 ? (
+                  <>
+                    <p className="mb-3 text-sm text-slate-400">
+                      Estimated future property values based on your selected growth rate.
+                    </p>
+
+                    <div className="space-y-3">
+                      {futurePriceData.predictions.map((item) => (
+                        <DetailRow
+                          key={item.years}
+                          label={`After ${item.years} year${item.years === 1 ? '' : 's'}`}
+                          value={`₹${Number(item.future_value).toFixed(2)} lakh`}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="mt-5 border-t border-slate-700 pt-4">
+                      <p className="mb-3 font-semibold">
+                        Five-year scenarios
+                      </p>
+
+                      <DetailRow
+                        label="Conservative"
+                        value={`₹${Number(futurePriceData.conservative_5yr).toFixed(2)} lakh`}
+                      />
+
+                      <DetailRow
+                        label="Moderate"
+                        value={`₹${Number(futurePriceData.moderate_5yr).toFixed(2)} lakh`}
+                      />
+
+                      <DetailRow
+                        label="Aggressive"
+                        value={`₹${Number(futurePriceData.aggressive_5yr).toFixed(2)} lakh`}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  !futureError && (
+                    <p className="text-sm text-slate-400">
+                      Future-value projections will appear when the endpoint returns data.
+                    </p>
+                  )
+                )}
+              </section>
             </div>
 
-            {/* AI Risk Commentary */}
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-navy-950/80 border border-slate-200 dark:border-slate-800 text-xs">
-              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-1">
-                <ShieldCheck className="w-4 h-4 text-brand-500" />
-                AI Risk Assessment
-              </div>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                {analysis.risk_explanation}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+            {/* Yearly cashflow projections */}
+            {Array.isArray(analysis.yearly_projections) &&
+              analysis.yearly_projections.length > 0 && (
+                <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+                  <h3 className="mb-4 text-lg font-bold">
+                    Yearly Cashflow Projections
+                  </h3>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead className="border-b border-slate-700 text-slate-400">
+                        <tr>
+                          <th className="p-3">Year</th>
+                          <th className="p-3">Property Value</th>
+                          <th className="p-3">Annual Rent</th>
+                          <th className="p-3">Annual EMI</th>
+                          <th className="p-3">Net Cashflow</th>
+                          <th className="p-3">Equity</th>
+                          <th className="p-3">Cumulative Profit</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {analysis.yearly_projections.map((item) => (
+                          <tr
+                            key={item.year}
+                            className="border-b border-slate-800"
+                          >
+                            <td className="p-3">{item.year}</td>
+                            <td className="p-3">₹{item.property_value}L</td>
+                            <td className="p-3">
+                              {formatINR(item.annual_rent)}
+                            </td>
+                            <td className="p-3">
+                              {formatINR(item.annual_emi)}
+                            </td>
+                            <td className="p-3">
+                              {formatINR(item.net_cashflow)}
+                            </td>
+                            <td className="p-3">
+                              ₹{item.equity_accumulated}L
+                            </td>
+                            <td className="p-3">
+                              ₹{item.cumulative_profit}L
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+          </section>
+        )}
+      </div>
+    </main>
   );
 }

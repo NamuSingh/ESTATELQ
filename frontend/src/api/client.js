@@ -30,6 +30,16 @@ export const api = {
     });
   },
 
+  predictPriceGBLog: async (data) => {
+    return fetchJSON('/predict-gb-log', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+  getSupportedLocations: async () => {
+    return fetchJSON('/locations/supported');
+  },
+
   // Properties Search & Discovery
   getProperties: async (params = {}) => {
     const query = new URLSearchParams();
@@ -81,6 +91,23 @@ export const api = {
   // Location Intelligence
   getLocations: async () => {
     return fetchJSON('/locations');
+  },
+
+  // Public Transit - PMPML Bus Journey Search
+  searchBusJourneys: async (params) => {
+    const query = new URLSearchParams();
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        query.append(key, value);
+      }
+    });
+
+    return fetchJSON(`/transit/journeys/search?${query.toString()}`);
+  },
+  // Get PMPML Bus Route Details & Shape
+  getBusRouteDetails: async (routeId) => {
+    return fetchJSON(`/transit/routes/${routeId}`);
   },
 
   getLocationDetail: async (locationName) => {

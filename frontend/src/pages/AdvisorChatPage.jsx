@@ -1,3 +1,4 @@
+import ReactMarkdown from 'react-markdown';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Bot, Sparkles, Send, RefreshCw, User, BookOpen,
@@ -169,15 +170,16 @@ export function AdvisorChatPage({ onSelectProperty, setActivePage }) {
                 )}
 
                 {/* Content Render */}
-                <div className="prose prose-sm dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed whitespace-pre-line">
-                  {m.content}
+                <div className="prose prose-sm dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed">
+                <ReactMarkdown>
+                {m.content.replace(/\\([*#_`>])/g, '$1')}
+                </ReactMarkdown>
                 </div>
 
                 {/* Citations / Knowledge Grounding */}
                 {m.citations && m.citations.length > 0 && (
                   <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
                     <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-brand-500" />
                       Retrieved Knowledge Sources:
                     </div>
                     <div className="flex flex-wrap gap-1.5">
