@@ -110,7 +110,60 @@ const userLocationIcon = L.divIcon({
   iconAnchor: [9, 9]
 });
 
+// ============================================================
+// PMPML BUS STOP ICON
+// ============================================================
 
+const busStopIcon = L.divIcon({
+  className: 'pmpml-stop-pin',
+  html: `
+    <div style="
+      width: 12px;
+      height: 12px;
+      background: #16A34A;
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    "></div>
+  `,
+  iconSize: [12, 12],
+  iconAnchor: [6, 6]
+});
+// ============================================================
+// PMPML BOARDING & DESTINATION ICONS
+// ============================================================
+
+const busStartIcon = L.divIcon({
+  className: 'pmpml-start-pin',
+  html: `
+    <div style="
+      width: 16px;
+      height: 16px;
+      background: #2563EB;
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    "></div>
+  `,
+  iconSize: [16, 16],
+  iconAnchor: [8, 8]
+});
+
+const busEndIcon = L.divIcon({
+  className: 'pmpml-end-pin',
+  html: `
+    <div style="
+      width: 16px;
+      height: 16px;
+      background: #DC2626;
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    "></div>
+  `,
+  iconSize: [16, 16],
+  iconAnchor: [8, 8]
+});
 // ============================================================
 // ROUTE AUTO ZOOM
 // ============================================================
@@ -246,6 +299,39 @@ export function MapPage({
   const [activeProperty, setActiveProperty] =
     useState(null);
 
+      const [transitConnectivity, setTransitConnectivity] =
+    useState(null);
+
+  const [transitConnectivityLoading, setTransitConnectivityLoading] =
+    useState(false);
+
+      useEffect(() => {
+    if (!activeProperty) {
+      setTransitConnectivity(null);
+      return;
+    }
+
+    const fetchTransitConnectivity = async () => {
+      setTransitConnectivityLoading(true);
+
+      try {
+        const result = await api.getPropertyTransitConnectivity(
+          activeProperty.latitude,
+          activeProperty.longitude
+        );
+
+        setTransitConnectivity(result);
+      } catch (error) {
+        console.warn('Transit connectivity fetch failed:', error);
+        setTransitConnectivity(null);
+      } finally {
+        setTransitConnectivityLoading(false);
+      }
+    };
+
+    fetchTransitConnectivity();
+  }, [activeProperty]);
+
   const [loading, setLoading] = useState(true);
 
 
@@ -284,11 +370,14 @@ export function MapPage({
     useState(false);
 
   // PMPML Bus Journey State
-const [busJourneys, setBusJourneys] = useState([]);
+const [busJourneys, setBusJourneys] = useState([])
+const [showAllBusJourneys, setShowAllBusJourneys] = useState(false);
 const [busLoading, setBusLoading] = useState(false);
 const [busRouteShape, setBusRouteShape] = useState([]);
 const [selectedBusJourney, setSelectedBusJourney] = useState(null);
 const [busRouteStops, setBusRouteStops] = useState([]);
+const [busStartStopId, setBusStartStopId] = useState(null);
+const [busEndStopId, setBusEndStopId] = useState(null);
   const [gpsLoading, setGpsLoading] =
     useState(false);
 
@@ -305,6 +394,16 @@ const handleSelectBusJourney = async (journey) => {
     setBusLoading(true);
     setGpsError('');
 
+  setBusRouteShape([]);
+  setBusRouteStops([]);
+  setSelectedBusJourney(null);
+  setBusStartStopId(
+  journey.origin_stop?.stop_id ?? null
+);
+
+setBusEndStopId(
+  journey.destination_stop?.stop_id ?? null
+);
     const routeDetails = await api.getBusRouteDetails(
       journey.route_id
     );
@@ -331,11 +430,19 @@ const handleSelectBusJourney = async (journey) => {
 
     console.log('PMPML Bus Shape Loaded:', coordinates);
 
-  } catch (error) {
-    console.error('Bus shape loading error:', error);
-    setGpsError(error.message);
-    setBusRouteShape([]);
-  } finally {
+   } catch (error) {
+  console.error('Bus shape loading error:', error);
+
+  setGpsError(
+    error.message || 'Unable to load PMPML bus route.'
+  );
+
+  setBusRouteShape([]);
+  setBusRouteStops([]);
+  setSelectedBusJourney(null);
+  setBusStartStopId(null);
+setBusEndStopId(null);
+}finally {
     setBusLoading(false);
   }
 };
@@ -1054,6 +1161,7 @@ if (modeOverride === 'bus') {
 
       </div>
        {/* =====================================================
+   {/* =====================================================
     PMPML BUS JOURNEY RESULTS
     ===================================================== */}
 
@@ -1087,79 +1195,100 @@ if (modeOverride === 'bus') {
 
     ) : busJourneys.length > 0 ? (
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="space-y-3">
 
-        {busJourneys.map((journey, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
 
-          <div
-  key={`${journey.trip_id}-${index}`}
-  onClick={() => handleSelectBusJourney(journey)}
-  className={`rounded-xl border p-4 space-y-3 cursor-pointer transition-all ${
-    selectedBusJourney?.trip_id === journey.trip_id
-      ? 'border-blue-500 bg-blue-50 dark:bg-navy-800 ring-2 ring-blue-500/20'
-      : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
-  }`}
->
+          {(showAllBusJourneys
+            ? busJourneys
+            : busJourneys.slice(0, 3)
+          ).map((journey, index) => (
 
-            <div className="flex items-center justify-between">
+            <div
+              key={`${journey.trip_id}-${index}`}
+              onClick={() => handleSelectBusJourney(journey)}
+              className={`rounded-xl border p-4 space-y-3 cursor-pointer transition-all ${
+                selectedBusJourney?.trip_id === journey.trip_id
+                  ? 'border-blue-500 bg-blue-50 dark:bg-navy-800 ring-2 ring-blue-500/20'
+                  : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
+              }`}
+            >
 
-              <span className="text-sm font-black text-blue-600 dark:text-blue-400">
-                Bus {journey.route_number || journey.route_id}
-              </span>
+              <div className="flex items-center justify-between">
 
-              <span className="text-xs text-slate-500">
-                {journey.stops_count ?? '—'} stops
-              </span>
+                <span className="text-sm font-black text-blue-600 dark:text-blue-400">
+                  Bus {journey.route_number || journey.route_id}
+                </span>
 
-            </div>
+                <span className="text-xs text-slate-500">
+                  {journey.stops_count ?? '—'} stops
+                </span>
 
-            <div className="grid grid-cols-2 gap-3">
-
-              <div>
-                <p className="text-[10px] text-slate-500 uppercase">
-                  Departure
-                </p>
-
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  {formatBusTime(journey.departure_time)}
-                </p>
-
-                <p className="text-xs text-slate-500">
-                  {journey.origin_stop?.stop_name || 'Boarding stop'}
-                </p>
               </div>
 
-              <div>
-                <p className="text-[10px] text-slate-500 uppercase">
-                  Arrival
-                </p>
+              <div className="grid grid-cols-2 gap-3">
 
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  {formatBusTime(journey.arrival_time)}
-                </p>
+                <div>
+                  <p className="text-[10px] text-slate-500 uppercase">
+                    Departure
+                  </p>
 
-                <p className="text-xs text-slate-500">
-                  {journey.destination_stop?.stop_name || 'Destination stop'}
-                </p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    {formatBusTime(journey.departure_time)}
+                  </p>
+
+                  <p className="text-xs text-slate-500">
+                    {journey.origin_stop?.stop_name || 'Boarding stop'}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-[10px] text-slate-500 uppercase">
+                    Arrival
+                  </p>
+
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    {formatBusTime(journey.arrival_time)}
+                  </p>
+
+                  <p className="text-xs text-slate-500">
+                    {journey.destination_stop?.stop_name || 'Destination stop'}
+                  </p>
+                </div>
+
+              </div>
+
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between text-xs">
+
+                <span className="text-slate-500">
+                  Walking distance
+                </span>
+
+                <span className="font-bold text-emerald-600">
+                  {Number(journey.total_walk_km || 0).toFixed(2)} km
+                </span>
+
               </div>
 
             </div>
 
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between text-xs">
+          ))}
 
-              <span className="text-slate-500">
-                Walking distance
-              </span>
+        </div>
 
-              <span className="font-bold text-emerald-600">
-                {Number(journey.total_walk_km || 0).toFixed(2)} km
-              </span>
+        {busJourneys.length > 3 && (
 
-            </div>
+          <button
+            type="button"
+            onClick={() => setShowAllBusJourneys(prev => !prev)}
+            className="w-full mt-3 py-2 text-sm font-bold text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 rounded-xl hover:bg-blue-50 dark:hover:bg-navy-800 transition-all"
+          >
+            {showAllBusJourneys
+              ? 'Show fewer journeys'
+              : `Show ${busJourneys.length - 3} more journeys`}
+          </button>
 
-          </div>
-
-        ))}
+        )}
 
       </div>
 
@@ -1170,6 +1299,94 @@ if (modeOverride === 'bus') {
       </p>
 
     )}
+
+  </div>
+
+)}
+{/* SELECTED BUS JOURNEY SUMMARY */}
+
+{selectedBusJourney && (
+
+  <div className="glass-panel rounded-2xl p-5 border border-blue-200 dark:border-slate-700 space-y-4">
+
+    <div className="flex items-center justify-between">
+
+      <h3 className="text-lg font-black text-slate-900 dark:text-white">
+        🚌 Selected Journey
+      </h3>
+
+      <span className="px-3 py-1 rounded-lg bg-blue-100 dark:bg-navy-800 text-blue-600 dark:text-blue-400 text-xs font-bold">
+        Bus {selectedBusJourney.route_number || selectedBusJourney.route_id}
+      </span>
+
+    </div>
+
+    <div className="flex items-center gap-3">
+
+      <div className="w-3 h-3 rounded-full bg-blue-600 shrink-0" />
+
+      <div>
+        <p className="text-[10px] uppercase text-slate-500">
+          Boarding
+        </p>
+
+        <p className="text-sm font-bold text-slate-900 dark:text-white">
+          {selectedBusJourney.origin_stop?.stop_name || 'Boarding Stop'}
+        </p>
+
+        <p className="text-xs text-slate-500">
+          {formatBusTime(selectedBusJourney.departure_time)}
+        </p>
+      </div>
+
+    </div>
+
+    <div className="ml-1.5 border-l-2 border-dashed border-slate-300 dark:border-slate-600 h-7" />
+
+    <div className="flex items-center gap-3">
+
+      <div className="w-3 h-3 rounded-full bg-red-600 shrink-0" />
+
+      <div>
+        <p className="text-[10px] uppercase text-slate-500">
+          Destination
+        </p>
+
+        <p className="text-sm font-bold text-slate-900 dark:text-white">
+          {selectedBusJourney.destination_stop?.stop_name || 'Destination Stop'}
+        </p>
+
+        <p className="text-xs text-slate-500">
+          {formatBusTime(selectedBusJourney.arrival_time)}
+        </p>
+      </div>
+
+    </div>
+
+    <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+
+      <div className="rounded-xl bg-slate-50 dark:bg-navy-900 p-3">
+        <p className="text-[10px] text-slate-500 uppercase">
+          Stops
+        </p>
+
+        <p className="text-lg font-black text-slate-900 dark:text-white">
+          {selectedBusJourney.stops_count ?? '--'}
+        </p>
+      </div>
+
+      <div className="rounded-xl bg-slate-50 dark:bg-navy-900 p-3">
+        <p className="text-[10px] text-slate-500 uppercase">
+          Walking
+        </p>
+        <p className="text-lg font-black text-emerald-600">
+          {Number(selectedBusJourney.total_walk_km || 0).toFixed(2)} km
+        </p>
+      </div>
+    </div>
+    <p className="text-xs text-slate-500 dark:text-slate-400">
+      Blue marker = Boarding • Red marker = Destination • Green markers = Bus stops
+    </p>
 
   </div>
 
@@ -1458,40 +1675,66 @@ if (modeOverride === 'bus') {
 
 )}
 {/* PMPML BUS STOP MARKERS */}
+{busRouteStops.map((stop, index) => {
+  const lat = Number(stop.stop_lat);
+  const lon = Number(stop.stop_lon);
 
-{busRouteStops.map((stop, index) => (
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    return null;
+  }
 
-  <Marker
-    key={stop.stop_id || index}
-    position={[
-      Number(stop.stop_lat),
-      Number(stop.stop_lon)
-    ]}
-  >
+  const stopId = String(stop.stop_id ?? '');
 
-    <Popup>
+  const isBoardingStop =
+    busStartStopId !== null &&
+    stopId === String(busStartStopId);
 
-      <div className="text-xs p-2">
+  const isDestinationStop =
+    busEndStopId !== null &&
+    stopId === String(busEndStopId);
 
-        <div className="font-bold text-green-600 mb-1">
-          🚌 PMPML Bus Stop
+  const markerIcon = isBoardingStop
+    ? busStartIcon
+    : isDestinationStop
+      ? busEndIcon
+      : busStopIcon;
+
+  const stopLabel = isBoardingStop
+    ? 'Boarding Stop'
+    : isDestinationStop
+      ? 'Destination Stop'
+      : 'Intermediate Bus Stop';
+
+  const stopColor = isBoardingStop
+    ? 'text-blue-600'
+    : isDestinationStop
+      ? 'text-red-600'
+      : 'text-green-600';
+
+  return (
+    <Marker
+      key={stop.stop_id || index}
+      position={[lat, lon]}
+      icon={markerIcon}
+    >
+      <Popup>
+        <div className="text-xs p-2">
+          <div className={`font-bold ${stopColor} mb-1`}>
+            🚌 {stopLabel}
+          </div>
+
+          <div className="font-semibold">
+            {stop.stop_name}
+          </div>
+
+          <div className="text-slate-500 mt-1">
+            Stop ID: {stop.stop_id}
+          </div>
         </div>
-
-        <div className="font-semibold">
-          {stop.stop_name}
-        </div>
-
-        <div className="text-slate-500 mt-1">
-          Stop ID: {stop.stop_id}
-        </div>
-
-      </div>
-
-    </Popup>
-
-  </Marker>
-
-))}
+      </Popup>
+    </Marker>
+  );
+})}
 
               {/* PROPERTY MARKERS */}
 
@@ -1755,7 +1998,72 @@ if (modeOverride === 'bus') {
                 </div>
 
               </div>
+{/* PMPML TRANSIT CONNECTIVITY */}
+<div className="mb-4 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 space-y-2">
 
+  <div className="flex items-center justify-between">
+    <span className="font-bold text-slate-700 dark:text-slate-300 text-[11px]">
+      PMPML Bus Connectivity
+    </span>
+
+    {transitConnectivity && (
+      <span className="text-[10px] font-bold px-2 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400">
+        {transitConnectivity.connectivity}
+      </span>
+    )}
+  </div>
+
+  {transitConnectivityLoading ? (
+    <p className="text-xs text-slate-400">
+      Analyzing nearby bus connectivity...
+    </p>
+  ) : transitConnectivity ? (
+    <>
+      <div className="text-xs text-slate-500">
+        Nearest Bus Stop
+      </div>
+
+      <div className="flex items-center justify-between text-xs">
+        <span className="font-semibold text-slate-800 dark:text-slate-200">
+          {transitConnectivity.nearest_stop?.stop_name ?? 'Unavailable'}
+        </span>
+
+        <span className="font-bold text-brand-600 dark:text-brand-400">
+          {transitConnectivity.nearest_stop
+            ? `${transitConnectivity.nearest_stop.distance_km.toFixed(2)} km`
+            : 'N/A'}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 pt-1">
+
+        <div className="rounded-lg bg-white dark:bg-slate-800 p-2">
+          <div className="text-[10px] text-slate-400">
+            Stops within 500m
+          </div>
+          <div className="font-bold text-slate-800 dark:text-slate-200 text-sm">
+            {transitConnectivity.stops_within_500m}
+          </div>
+        </div>
+
+        <div className="rounded-lg bg-white dark:bg-slate-800 p-2">
+          <div className="text-[10px] text-slate-400">
+            Stops within 1km
+          </div>
+          <div className="font-bold text-slate-800 dark:text-slate-200 text-sm">
+            {transitConnectivity.stops_within_1km}
+          </div>
+        </div>
+
+      </div>
+    </>
+  ) : (
+    <p className="text-xs text-slate-400">
+      Transit connectivity data unavailable.
+    </p>
+  )}
+
+</div>
 
               {/* NEARBY AMENITIES */}
 

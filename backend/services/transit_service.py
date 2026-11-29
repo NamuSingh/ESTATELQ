@@ -297,7 +297,59 @@ class TransitService:
     # --------------------------------------------------
     # ROUTE DETAILS
     # --------------------------------------------------
+    # --------------------------------------------------
+    # PROPERTY TRANSIT CONNECTIVITY
+    # --------------------------------------------------
 
+    def get_property_transit_summary(
+        self,
+        latitude: float,
+        longitude: float
+    ):
+        """
+        Analyze nearby PMPML bus stops for a property.
+        """
+
+        nearby_stops = self.get_nearest_stops(
+            latitude,
+            longitude,
+            limit=20
+        )
+
+        stops_within_500m = [
+            stop for stop in nearby_stops
+            if stop["distance_km"] <= 0.5
+        ]
+
+        stops_within_1km = [
+            stop for stop in nearby_stops
+            if stop["distance_km"] <= 1.0
+        ]
+
+        nearest_stop = (
+            nearby_stops[0]
+            if nearby_stops
+            else None
+        )
+
+        if nearest_stop is None:
+            connectivity = "Limited"
+        elif nearest_stop["distance_km"] <= 0.3:
+            connectivity = "Excellent"
+        elif nearest_stop["distance_km"] <= 0.6:
+            connectivity = "Good"
+        elif nearest_stop["distance_km"] <= 1.0:
+            connectivity = "Moderate"
+        else:
+            connectivity = "Limited"
+
+        return {
+            "connectivity": connectivity,
+            "nearest_stop": nearest_stop,
+            "stops_within_500m": len(stops_within_500m),
+            "stops_within_1km": len(stops_within_1km),
+            "nearby_stops": stops_within_1km
+        }
     def get_route_details(self, route_id: str):
         """
         Return route information, ordered stops, trips and shape coordinates.

@@ -109,7 +109,15 @@ export const api = {
   getBusRouteDetails: async (routeId) => {
     return fetchJSON(`/transit/routes/${routeId}`);
   },
+  // Property PMPML Transit Connectivity
+  getPropertyTransitConnectivity: async (latitude, longitude) => {
+    const query = new URLSearchParams({
+      latitude,
+      longitude,
+    });
 
+    return fetchJSON(`/transit/property-connectivity?${query.toString()}`);
+  },
   getLocationDetail: async (locationName) => {
     return fetchJSON(`/locations/${encodeURIComponent(locationName)}`);
   },

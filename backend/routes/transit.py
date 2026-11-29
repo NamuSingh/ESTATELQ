@@ -62,6 +62,30 @@ def get_nearby_bus_stops(
         "count": len(stops),
         "stops": stops
     }
+# -----------------------------------------------
+# PROPERTY TRANSIT CONNECTIVITY
+# -----------------------------------------------
+
+@router.get("/property-connectivity")
+def get_property_transit_connectivity(
+    latitude: float = Query(..., ge=-90, le=90),
+    longitude: float = Query(..., ge=-180, le=180),
+    transit_service=Depends(get_transit_service)
+):
+    """
+    Analyze PMPML bus connectivity near a property.
+    """
+
+    if transit_service is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Transit service is not initialized."
+        )
+
+    return transit_service.get_property_transit_summary(
+        latitude=latitude,
+        longitude=longitude
+    )
 
 
 # -----------------------------------------------
