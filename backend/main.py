@@ -72,6 +72,7 @@ from backend.routes.locations import router as locations_router
 from backend.routes.chat import router as chat_router
 from backend.routes.stats import router as stats_router
 from backend.routes.transit import router as transit_router
+from backend.routes.asking_listings import router as asking_listings_router
 
 app.include_router(predict_router)
 app.include_router(recommend_router)
@@ -82,6 +83,7 @@ app.include_router(locations_router)
 app.include_router(chat_router)
 app.include_router(stats_router)
 app.include_router(transit_router)
+app.include_router(asking_listings_router)
 
 @app.get("/", tags=["Health Check"])
 def root():

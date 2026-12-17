@@ -17,6 +17,7 @@ import { LocationsPage } from './pages/LocationsPage';
 import { RecommendationsPage } from './pages/RecommendationsPage';
 import { MapPage } from './pages/MapPage';
 import { AdvisorChatPage } from './pages/AdvisorChatPage';
+import { AskingListingsPage } from './pages/AskingListingsPage';
 
 export function App() {
   const [activePage, setActivePage] = useState('home');
@@ -81,10 +82,14 @@ export function App() {
   };
 
   const handleRemoveFromCompare = (propertyId) => {
-    setCompareList(
-      compareList.filter((p) => p.id !== propertyId)
-    );
-  };
+  if (propertyId === null || propertyId === undefined) return;
+
+  setCompareList((currentList) =>
+    currentList.filter(
+      (p) => String(p.id) !== String(propertyId)
+    )
+  );
+};
 
   const handleClearCompare = () => {
     setCompareList([]);
@@ -163,15 +168,16 @@ export function App() {
         )}
 
         {/* COMPARE */}
-        {activePage === 'compare' && (
-          <ComparePage
-            compareList={compareList}
-            onRemoveFromCompare={handleRemoveFromCompare}
-            onClearCompare={handleClearCompare}
-            onSelectProperty={setSelectedProperty}
-            setActivePage={setActivePage}
-          />
-        )}
+{activePage === 'compare' && (
+  <ComparePage
+    compareList={compareList}
+    onRemoveFromCompare={handleRemoveFromCompare}
+    onClearCompare={handleClearCompare}
+    onSelectProperty={setSelectedProperty}
+    onToggleCompare={handleToggleCompare}
+    setActivePage={setActivePage}
+  />
+)}
 
         {/* ANALYTICS */}
         {activePage === 'analytics' && (
@@ -201,12 +207,14 @@ export function App() {
         )}
 
         {/* MAP */}
-        {activePage === 'map' && (
-          <MapPage
-            onSelectProperty={setSelectedProperty}
-            setActivePage={setActivePage}
-          />
-        )}
+{activePage === 'map' && (
+  <MapPage
+    onSelectProperty={setSelectedProperty}
+    compareList={compareList}
+    onToggleCompare={handleToggleCompare}
+    setActivePage={setActivePage}
+  />
+)}
 
         {/* CHAT */}
         {activePage === 'chat' && (
@@ -215,7 +223,10 @@ export function App() {
             setActivePage={setActivePage}
           />
         )}
-
+        {/* SOURCE-BACKED MARKET LISTINGS */}
+{activePage === 'asking-listings' && (
+  <AskingListingsPage />
+)}
       </main>
 
       {/* Property Detail Modal */}

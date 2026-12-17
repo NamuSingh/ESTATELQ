@@ -36,6 +36,12 @@ export const api = {
       body: JSON.stringify(data),
     });
   },
+  predictPriceRFPipeline: async (data) => {
+    return fetchJSON('/predict-rf-pipeline', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
   getSupportedLocations: async () => {
     return fetchJSON('/locations/supported');
   },
@@ -126,6 +132,24 @@ export const api = {
   getMarketStats: async () => {
     return fetchJSON('/market-stats');
   },
+  
+  // Source-backed Asking Listings
+  getAskingListings: async (params = {}) => {
+    const query = new URLSearchParams();
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        query.append(key, value);
+      }
+    });
+
+    const queryString = query.toString()
+      ? `?${query.toString()}`
+      : '';
+
+    return fetchJSON(`/asking-listings${queryString}`);
+  },
+
 
   // RAG AI Chatbot
   sendChatMessage: async (message, history = []) => {

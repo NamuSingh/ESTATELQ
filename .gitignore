@@ -63,3 +63,6 @@ data/estateiq_pune_clean_before_derived_columns.csv
 data/properties_before_ai_yield_fix.json
 data/properties_github_copy.json
 diff-summary.txt
+# Generated model artifacts
+*.joblib
+*.pkl

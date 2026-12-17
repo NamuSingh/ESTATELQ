@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Building2, LayoutDashboard, Search, Calculator, Scale,
   TrendingUp, MapPin, Sparkles, Map, MessageSquare, Sun,
-  Moon, Bot, Menu, X
+  Moon, Bot, Menu, X,Database
 } from 'lucide-react';
 
 export function Navbar({
@@ -18,6 +18,7 @@ export function Navbar({
     { id: 'home', label: 'Home', icon: Building2 },
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'search', label: 'Search', icon: Search },
+    { id: 'asking-listings', label: 'Market Listings', icon: Database, badge: 'Source' },
     { id: 'predictor', label: 'ML Valuation', icon: Calculator, badge: 'AI' },
     { id: 'compare', label: 'Compare', icon: Scale, count: compareCount },
     { id: 'analytics', label: 'ROI Analytics', icon: TrendingUp },
