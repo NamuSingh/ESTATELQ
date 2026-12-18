@@ -25,6 +25,45 @@ for col in required:
 
 if not errors:
 
+    # 1A. Required text fields
+    text_columns = [
+        "listing_id",
+        "source",
+        "source_url",
+        "collected_at",
+        "locality",
+        "property_type",
+        "listing_status",
+    ]
+
+    for col in text_columns:
+        values = df[col].fillna("").astype(str).str.strip()
+
+        if values.eq("").any():
+            errors.append(f"Missing or empty values: {col}")
+
+    # 1B. Date validation
+    dates = pd.to_datetime(
+        df["collected_at"],
+        format="%Y-%m-%d",
+        errors="coerce"
+    )
+
+    if dates.isna().any():
+        errors.append("Invalid collection dates. Expected YYYY-MM-DD.")
+
+    # 1C. Source URL validation
+    urls = df["source_url"].fillna("").astype(str).str.strip()
+
+    invalid_urls = ~urls.str.match(
+        r"^https?://[^\s]+$",
+        case=False
+    )
+
+    if invalid_urls.any():
+        errors.append("Invalid source URLs. Expected HTTP or HTTPS URLs.")
+
+
     # 2. Listing ID checks
     ids = df["listing_id"].fillna("").astype(str).str.strip()
 
