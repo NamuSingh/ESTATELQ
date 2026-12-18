@@ -11,11 +11,29 @@ export function AskingListingsPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
+  const [supportedLocalities, setSupportedLocalities] = useState([]);
+  const [localitiesWithListings, setLocalitiesWithListings] = useState(0);
   const [locality, setLocality] = useState('All');
   const [bhk, setBhk] = useState('All');
   const [verificationStatus, setVerificationStatus] = useState('All');
+  
+  const loadSupportedLocalities = async () => {
+  try {
+    const result = await api.getAskingLocalities();
+    setSupportedLocalities(result.localities || []);
 
+    const listingsResult = await api.getAskingListings({ limit: 200 });
+    const localities = new Set(
+      (listingsResult.listings || []).map(
+        (listing) => listing.locality?.trim().toLowerCase()
+      )
+    );
+
+    setLocalitiesWithListings(localities.size);
+  } catch (err) {
+    console.error('Unable to load supported localities:', err);
+  }
+};
   const loadListings = async () => {
     setLoading(true);
     setError('');
@@ -41,9 +59,12 @@ export function AskingListingsPage() {
   };
 
   useEffect(() => {
-    loadListings();
-  }, [locality, bhk, verificationStatus]);
+  loadSupportedLocalities();
+}, []);
 
+useEffect(() => {
+  loadListings();
+}, [locality, bhk, verificationStatus]);
   const formatPrice = (price) =>
     new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -170,9 +191,18 @@ export function AskingListingsPage() {
                 onChange={(e) => setLocality(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-3 text-sm text-slate-900 dark:text-white"
               >
-                <option value="All">All localities</option>
-                <option value="Kharadi">Kharadi</option>
+              <option value="All">All localities</option>
+{supportedLocalities.map((name) => (
+  <option key={name} value={name}>
+    {name}
+  </option>
+))}
               </select>
+
+              <p className="text-xs text-slate-500 mt-2">
+  {supportedLocalities.length} supported localities ·{' '}
+  {localitiesWithListings} with collected listings
+</p>
             </div>
 
             <div>

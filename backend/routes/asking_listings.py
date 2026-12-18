@@ -17,6 +17,28 @@ BASE_DIR = os.path.dirname(
 )
 
 listing_service = AskingListingService(BASE_DIR)
+SUPPORTED_PUNE_LOCALITIES = [
+    "Aundh",
+    "Baner",
+    "Balewadi",
+    "Bavdhan",
+    "Hadapsar",
+    "Hinjewadi",
+    "Kharadi",
+    "Kothrud",
+    "Magarpatta",
+    "Pimple Saudagar",
+    "Viman Nagar",
+    "Wakad",
+]
+
+
+@router.get("/asking-listings/localities")
+def get_supported_localities():
+    return {
+        "total": len(SUPPORTED_PUNE_LOCALITIES),
+        "localities": SUPPORTED_PUNE_LOCALITIES
+    }
 
 @router.get(
     "/asking-listings",

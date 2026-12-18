@@ -149,6 +149,10 @@ export const api = {
 
     return fetchJSON(`/asking-listings${queryString}`);
   },
+getAskingLocalities: async () => {
+  return fetchJSON('/asking-listings/localities');
+},
+
 
 
   // RAG AI Chatbot
